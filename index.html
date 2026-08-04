@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellyrubs — Launch Plan · 9 December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23282E; --inkSoft:#565E66; --inkFaint:#7C848C; --paper:#FAF7F2; --surface:#FFF;
+    --cream:#EFEAE0; --line:#EBE4D9; --teal:#0C7268; --tealAction:#0C6E63; --tealText:#0A6157;
+    --clay:#CE6F55; --clayWash:#F9EBE4; --aqua:#CFE7E1; --aquaWash:#E9F2EF; --gold:#B0862E; --goldWash:#F5EDD8;
+    --ui:"Plus Jakarta Sans",system-ui,sans-serif; --disp:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui)}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 90px}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.4px}
+  .kicker{font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--tealText)}
+  .sub{color:var(--inkSoft);margin:6px 0 0;font-size:15px;max-width:82ch}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);margin:10px 6px 0 0;cursor:pointer}
+  .pill.warn{background:var(--goldWash);border-color:#e0cd96;color:#7a5c1c}
+  .hint{margin:14px 0 0;font-size:12.5px;color:var(--tealText);font-weight:700}
+  .board{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(35,40,46,.05);overflow-x:auto;padding:18px 16px 22px}
+  .grid{min-width:980px;position:relative}
+  .months{display:grid;grid-template-columns:170px repeat(19,1fr);font-size:10.5px;color:var(--inkFaint);font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+  .months div{padding:2px 0;text-align:center;border-left:1px dashed var(--line)}
+  .months div.lbl{border:0;text-align:left}
+  .lane{display:grid;grid-template-columns:170px repeat(19,1fr);align-items:center;min-height:46px;border-top:1px solid var(--line);position:relative}
+  .lane:first-of-type{border-top:0}
+  .lane .name{font-size:12.5px;font-weight:800;color:var(--ink);padding-right:10px;line-height:1.25}
+  .lane .name small{display:block;font-weight:600;color:var(--inkFaint);font-size:10.5px}
+  .cells{grid-column:2 / span 19;display:grid;grid-template-columns:repeat(19,1fr);position:relative;height:100%;min-height:46px}
+  .cells i{border-left:1px dashed var(--line);height:100%}
+  .bar{position:absolute;top:50%;transform:translateY(-50%);height:18px;border-radius:999px;font-size:9.5px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;overflow:hidden;cursor:pointer;border:0;font-family:var(--ui);transition:box-shadow .12s}
+  .bar:hover{box-shadow:0 0 0 3px rgba(35,40,46,.18)}
+  .bar:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .bar.sel{box-shadow:0 0 0 3px var(--ink)}
+  .bar.teal{background:var(--tealAction)} .bar.ink{background:var(--ink)} .bar.clay{background:var(--clay);color:#3a2016}
+  .bar.gold{background:var(--gold)} .bar.aqua{background:var(--aqua);color:var(--tealText)}
+  .bar.outline{background:var(--surface);border:1.5px dashed var(--inkFaint);color:var(--inkSoft)}
+  .gate{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--gold);z-index:3;cursor:pointer}
+  .gate span{position:absolute;top:-16px;left:-14px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--gold);background:var(--paper);padding:0 3px}
+  .launch{position:absolute;top:-10px;bottom:-10px;width:0;border-left:3px solid var(--clay);z-index:4;cursor:pointer}
+  .launch span{position:absolute;top:-20px;left:-8px;font-size:15px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:11.5px;color:var(--inkSoft);align-items:center}
+  .sw{display:inline-block;width:22px;height:10px;border-radius:999px;margin-right:5px;vertical-align:middle}
+  .foot{margin-top:26px;font-size:11.5px;color:var(--inkFaint);border-top:1px solid var(--line);padding-top:14px}
+  #sheet{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--line);box-shadow:-14px 0 40px rgba(35,40,46,.16);transform:translateX(105%);transition:transform .18s ease;z-index:50;display:flex;flex-direction:column}
+  #sheet.open{transform:none}
+  #sheetHead{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+  #sheetKicker{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--tealText)}
+  #sheetTitle{font-family:var(--disp);font-size:21px;font-weight:700;margin:4px 34px 6px 0;line-height:1.2}
+  #sheetMeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px}
+  .chip.F{background:var(--clayWash);color:#9c4a30;border:1px solid #eccfc2}
+  .chip.E{background:var(--aquaWash);color:var(--tealText);border:1px solid var(--aqua)}
+  .chip.CA{background:var(--goldWash);color:#7a5c1c;border:1px solid #e0cd96}
+  .chip.L{background:var(--goldWash);color:#7a5c1c;border:1px dashed #cfa94d}
+  .chip.X{background:var(--cream);color:var(--inkSoft);border:1px solid var(--line)}
+  .chip.win{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-family:var(--mono);font-weight:600}
+  #sheetBody{padding:14px 20px 26px;overflow-y:auto;font-size:13.5px;color:var(--inkSoft);line-height:1.5}
+  #sheetBody .dep{font-size:12px;color:var(--inkFaint);margin:2px 0 10px}
+  #sheetBody .done{background:var(--aquaWash);border:1px solid var(--aqua);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--tealText);margin:0 0 14px}
+  #sheetBody .done b{color:var(--tealText)}
+  #sheetBody h4{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--inkFaint);margin:0 0 8px}
+  ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:st}
+  ol.steps li{counter-increment:st;position:relative;padding:0 0 10px 34px;margin:0}
+  ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:8px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.steps li .chip{margin-left:6px;vertical-align:1px}
+  ol.steps b{color:var(--ink)}
+  #sheetClose{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--inkSoft);font-size:15px;cursor:pointer}
+  #sheetClose:hover{background:var(--cream)}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="kicker">Bellyrubs · launch plan · updated weekly (Friday reviews)</div>
+  <h1>Launch: Wednesday 9 December 2026</h1>
+  <p class="sub">Scope locked 4 Aug: <b>all four services (grooming · walking · vet incl. video consults · pet boarding) · the trust &amp; conversion UI layer before launch · Android + iOS</b>. Five Friday checkpoints stand between today and launch, and the two fallback decisions are agreed in advance — so no single external dependency can move the date.</p>
+  <span class="pill warn" data-id="tboard">⚠ Fallback 1 — boarding needs its tax opinion by 30 Sep</span>
+  <span class="pill warn" data-id="tios">⚠ Fallback 2 — iOS needs Apple approval by 4 Dec</span>
+  <p class="hint">▸ Click any bar, checkpoint line, or fallback to see what gets done, by whom, and how it's verified.</p>
+
+  <div class="board"><div class="grid">
+    <div class="months">
+      <div class="lbl"></div>
+      <div>A3</div><div>A10</div><div>A17</div><div>A24</div><div>A31</div>
+      <div>S7</div><div>S14</div><div>S21</div><div>S28</div>
+      <div>O5</div><div>O12</div><div>O19</div><div>O26</div>
+      <div>N2</div><div>N9</div><div>N16</div><div>N23</div><div>N30</div><div>D7</div>
+    </div>
+
+    <div class="lane"><div class="name">Critical path<small>platform → money → customers</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar teal" data-id="db001" style="left:1.2%;width:14.5%">database foundation</button>
+        <button class="bar teal" data-id="prodenv" style="left:16.4%;width:14.5%">production + recovery drill</button>
+        <button class="bar teal" data-id="rzpbuilds" style="left:47.7%;width:9.8%">payments live + builds</button>
+        <button class="bar teal" data-id="smoke" style="left:58%;width:9.8%">first real transaction</button>
+        <button class="bar clay" data-id="pilot" style="left:68.6%;width:19.5%">CLOSED PILOT — real money</button>
+        <button class="bar ink" data-id="freeze" style="left:89.7%;width:8.6%">freeze → GO</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Legal · Tax · Govt<small>external clocks — all started in Aug</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar gold" data-id="externals" style="left:1.2%;width:9.8%">counsel + CA + payment KYC + Apple filed</button>
+        <button class="bar gold" data-id="legalfinal" style="left:26.9%;width:14.5%">policies final · GST rates · boarding tax opinion</button>
+        <button class="bar outline" data-id="labour" style="left:47.7%;width:14.5%">gig-worker registration</button>
+        <button class="bar gold" data-id="gstr8" style="left:84.4%;width:8%">tax-filing dry run</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Apps & stores<small>Android + iOS</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar outline" data-id="duns" style="left:1.2%;width:9.8%">Apple business account</button>
+        <button class="bar ink" data-id="listings" style="left:37.4%;width:9.8%">listings + privacy declarations</button>
+        <button class="bar ink" data-id="easbuilds" style="left:47.7%;width:9.8%">production builds ×2</button>
+        <button class="bar ink" data-id="iosqa" style="left:58%;width:14.5%">iOS test cycle</button>
+        <button class="bar clay" data-id="appstore" style="left:73.9%;width:9.8%">App Store review</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Supply<small>founder-led · highest-attention lane</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar aqua" data-id="machine" style="left:27%;width:4.6%">pipeline</button>
+        <button class="bar teal" data-id="outreach" style="left:32.1%;width:20%">outreach ~140 → vetted approvals</button>
+        <button class="bar outline" data-id="bodycams" style="left:53%;width:9.8%">bodycam fleet</button>
+        <button class="bar teal" data-id="ramp" style="left:68.6%;width:19.5%">ramp to launch coverage</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Demand · support<small>neighbourhoods → pilot → launch</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar outline" data-id="clusters" style="left:27%;width:9.8%">neighbourhoods + waitlist</button>
+        <button class="bar aqua" data-id="partnerships" style="left:47.7%;width:14.5%">society & vet partnerships</button>
+        <button class="bar outline" data-id="support" style="left:63.3%;width:9.8%">support + playbooks</button>
+        <button class="bar gold" data-id="assets" style="left:79.1%;width:14%">launch campaign</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Trust & conversion UI<small>three phases, each device-verified</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar teal" data-id="r25s1" style="left:27%;width:9.8%">trust signals</button>
+        <button class="bar teal" data-id="r25s2" style="left:37.4%;width:9.8%">booking momentum</button>
+        <button class="bar teal" data-id="r25s3" style="left:47.7%;width:9.8%">live progress</button>
+        <button class="bar outline" data-id="gap20" style="left:58%;width:4.6%">boarding refund fix</button>
+      </div>
+    </div>
+
+    <div class="gate" data-id="g1" style="left:34.7%"><span>C1</span></div>
+    <div class="gate" data-id="g2" style="left:52.1%"><span>C2</span></div>
+    <div class="gate" data-id="g3" style="left:69.5%"><span>C3</span></div>
+    <div class="gate" data-id="g4" style="left:91.2%"><span>C4</span></div>
+    <div class="gate" data-id="g5" style="left:95.6%"><span>C5</span></div>
+    <div class="launch" data-id="launch" style="left:97.8%"><span>🚀</span></div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--tealAction)"></span>build &amp; engineering</span>
+    <span><span class="sw" style="background:var(--gold)"></span>legal · tax · filings</span>
+    <span><span class="sw" style="background:var(--ink)"></span>stores &amp; infrastructure</span>
+    <span><span class="sw" style="background:var(--aqua)"></span>market preparation</span>
+    <span><span class="sw" style="background:var(--clay)"></span>real-money phases</span>
+    <span><span class="sw" style="background:var(--surface);border:1.5px dashed var(--inkFaint)"></span>external / decision</span>
+    <span style="color:var(--gold);font-weight:800">│ C1–C5 Friday checkpoints</span>
+  </div>
+  </div>
+
+  <div class="foot">Interactive launch plan · updated at the weekly Friday review from the internal build plan. Owners: <b>Founder</b> · <b>Engineering</b> · <b>CA</b> (tax) · <b>Legal</b> (counsel) · <b>External</b> (third-party clocks). Governance worth knowing: engineering never holds production credentials — the founder is the sole actor on production systems; every claim on this page is verified by a test, a filing, or a reconciliation, not by assertion.</div>
+</div>
+
+<aside id="sheet" aria-hidden="true">
+  <button id="sheetClose" aria-label="Close">✕</button>
+  <div id="sheetHead">
+    <div id="sheetKicker"></div>
+    <div id="sheetTitle"></div>
+    <div id="sheetMeta"></div>
+  </div>
+  <div id="sheetBody"></div>
+</aside>
+
+<script>
+const NAMES={F:'Founder',E:'Engineering',CA:'CA',L:'Legal',X:'External'};
+const D = {
+db001:{lane:'Critical path',t:'Database foundation — closing the audit’s last engineering item',own:['E','F'],win:'Aug 4–22',dep:'Independent technical review (Jul 2026) — 5 of its 6 critical items already closed; this is the sixth',done:'The entire production database can be rebuilt from version-controlled code on a fresh machine, and an automated verification confirms the rebuild matches the approved design exactly.',steps:[
+['E','Apply the five approved database corrections in the test environment — each one goes through a change-control gate with a backup taken first and the founder approving individually.'],
+['F','Sign off the data-access permissions matrix: which data the app may read directly, and which must go through the server. This is the security backbone.'],
+['E','Cut the canonical baseline: a small set of files that rebuild the entire database schema from empty — the permanent foundation for production.'],
+['E','Prove it: rebuild from scratch on a clean machine; the automated schema verification must match the approved snapshot line for line.'],
+['F','Independently rehearse the rebuild on a disposable cloud environment, then sign the approved snapshot.'],
+['E','Wire the rebuild check into the automated test pipeline so the database can never silently drift again.']]},
+prodenv:{lane:'Critical path',t:'Production environment + disaster-recovery drill',own:['F','E'],win:'Aug 24 – Sep 18',dep:'Database foundation complete',done:'A production environment exists, built from the new foundation, verified identical to the approved design — with point-in-time recovery on and a full backup-and-restore drill passed.',steps:[
+['F','Create the production database. Governance rule: engineering never holds production credentials — the founder is the sole actor on production.'],
+['F','Apply the database foundation to production with a single controlled command from the founder’s own machine.'],
+['E','Run the automated verification against production; every difference must be explained and approved.'],
+['F','Confirm invoice numbering starts clean at 1 — GST invoice series must be gapless from the first real customer.'],
+['F','Switch on point-in-time recovery, then run a complete backup-and-restore drill: schema, permissions, and money data must restore exactly.'],
+['F','Load production configuration into the hosting environment — fresh credentials, none reused from testing.']]},
+rzpbuilds:{lane:'Critical path',t:'Payments go live + production app builds',own:['F','E'],win:'Oct 5–23',dep:'Payment-gateway verification filed in Aug · public policy pages live · Apple business account active',done:'Live payment keys installed (founder-only); Android build in closed testing; iOS build on TestFlight.',steps:[
+['F','Complete Razorpay’s live-mode verification (KYC) and generate live keys plus a fresh webhook secret — installed directly into production hosting by the founder.'],
+['E','Re-register and test the payment confirmation webhook against the live gateway; a booking is only ever confirmed by the gateway’s signed server-to-server message, never by the phone.'],
+['E','Produce the production builds for both platforms, including the final native modules: push notifications, document upload, and micro-animations.'],
+['E','Re-test payment-module compatibility on the new build; if anything is unstable, versions are pinned — no upgrades after this point.'],
+['F','Sign and upload: Android to the closed testing track, iOS to TestFlight.']]},
+smoke:{lane:'Critical path',t:'Security hardening + the first real transaction',own:['F','E'],win:'Oct 19–28',dep:'Production live · payments live',done:'One real paid booking completes end-to-end on production — paid, invoiced (serial 00001), fulfilled, then refunded — and the books reconcile to zero discrepancy.',steps:[
+['F','Rotate every credential for launch; lock down cross-origin access; verify backups and monitoring from outside the home network.'],
+['F','Place one real small-value booking with a real card on production: pay → GST invoice issues automatically → mark complete → commission and payout ledger entries appear.'],
+['F','Refund that booking: the credit note issues, the payment reverses, and the ledger ties out to ₹0.00 discrepancy.'],
+['E','Anything the transaction test surfaces is fixed before pilot invitations go out — this is the last quiet week.']]},
+pilot:{lane:'Critical path',t:'Closed pilot — real customers, real money, capped area',own:['F','E'],win:'Nov 2–27',dep:'Transaction test passed · ≥10 vetted providers live · support channel open',done:'≥40 paid bookings (incl. ≥2 boarding stays), books reconciling to zero three Fridays running, no unresolved critical incident, every support playbook exercised at least once.',steps:[
+['F','Invite-only: waitlist members and partner societies inside the launch neighbourhoods, with a daily booking cap in week one.'],
+['F','Operate for real — confirmations, reschedules, a no-show, a refund: every playbook gets used in anger at least once.'],
+['E','Reconcile the books every Friday: platform fees, service invoices, commissions, refunds — to the rupee, published to the internal log.'],
+['E','Fix window runs all month: anything the pilot surfaces lands here, never in the December freeze.'],
+['CA','Dry-run the monthly marketplace tax filing (TCS/GSTR-8) on November’s real data.'],
+['F','Collect ratings and consented before/after photos — the launch campaign’s raw material.']]},
+freeze:{lane:'Critical path',t:'Code freeze → readiness review → launch',own:['F','E'],win:'Dec 1–9',dep:'Pilot exit criteria met (checkpoint C4)',done:'Go/no-go on Fri 4 Dec is a formality because every line of the checklist is already green — then staged rollout on Wed 9 Dec.',steps:[
+['E','Code freeze Mon 1 Dec: no upgrades, no schema changes; emergency-fix-only policy.'],
+['F','Full device test pass on the frozen build — the launch build is the tested build, byte for byte.'],
+['F','Walk the launch checklist: every item green, or consciously waived in writing with a reason.'],
+['F','Go/no-go Fri 4 Dec. If Apple hasn’t approved iOS by now, Fallback 2 fires: Android launches alone, iOS follows on approval.'],
+['F','Launch Wed 9 Dec: staged rollout through the day, support fully staffed, books watched daily through week one.'],
+['F','If a slip is ever needed: Fri 11 Dec first, week-3 December at the outside, else 6 Jan — decided at a checkpoint, never drifted into.']]},
+externals:{lane:'Legal · Tax · Govt',t:'Start every external clock',own:['F','L','CA','X'],win:'Aug 4–28',dep:'—',done:'All five external processes are running with dates in writing by the first checkpoint (Fri 28 Aug).',steps:[
+['F','Brief counsel: public policy pages first (terms, privacy, refunds) — they gate both the payment gateway and the app-store listings — then consent texts, then the provider agreement.'],
+['F','File for the D-U-N-S number that unlocks Apple’s business developer account.'],
+['F','Open the payment gateway’s live-verification file: entity documents, bank proof, policy-page plan.'],
+['F','Book the CA for two items: the boarding tax opinion (Fallback 1’s clock) and written GST rate confirmation per service category.'],
+['F','Confirm the registration path for the new gig-worker labour codes.']]},
+legalfinal:{lane:'Legal · Tax · Govt',t:'Policies final · GST rates confirmed · boarding tax opinion',own:['L','CA','F'],win:'Sep 1 – Oct 3',dep:'Counsel briefed in Aug',done:'Public policies live on the domain; provider agreement signable; GST rates confirmed in writing; boarding tax opinion delivered by 30 Sep.',steps:[
+['L','Provider agreement ready for first signings by Fri 19 Sep — supply recruitment cannot close without it.'],
+['L','Public policy pages final and hosted by Fri 3 Oct; the app’s consent records point at the final versions.'],
+['CA','Written confirmation of GST treatment per service category — the pricing engine is configured to the letter of it.'],
+['CA','The boarding tax opinion by Wed 30 Sep: whether the platform fee’s tax point can move from booking to acceptance. Unresolved → Fallback 1 (boarding ships January).'],
+['E','Swap every placeholder legal text in the app for the counsel-approved versions, with version stamps.']]},
+labour:{lane:'Legal · Tax · Govt',t:'Gig-worker compliance under the new labour codes',own:['F','X','E'],win:'Sep 28 – Nov 6',dep:'Registration path confirmed in Aug',done:'Platform registered as an aggregator; walker onboarding automatically performs the mandatory gig-worker registration and exit reporting.',steps:[
+['F','File the aggregator registration by Fri 10 Oct — a government clock, so it starts early with buffer.'],
+['E','Wire the mandatory real-time gig-worker registration and exit reporting into walker onboarding and offboarding.'],
+['E','Model the potential welfare-levy exposure (up to 5% of gig payouts) in the financial plan so it never arrives as a surprise.'],
+['F','Keep the Maharashtra gig-workers bill on the weekly watch list — its final form could add a fourth payout deduction line.']]},
+gstr8:{lane:'Legal · Tax · Govt',t:'Monthly marketplace tax-filing rhythm',own:['CA','F'],win:'Nov 16–30',dep:'Real pilot transactions to file against',done:'A dry run of the monthly marketplace filing (TCS/GSTR-8) is completed on November’s data and reconciles to the platform ledger exactly.',steps:[
+['CA','Scope the monthly retainer: marketplace tax collection (0.5% on registered-partner payouts) and its filing calendar.'],
+['CA','Dry-run the filing on pilot data by Mon 30 Nov.'],
+['E','Reconciliation check: the platform’s tax ledger vs the filing draft, to the paisa.'],
+['F','Lock the recurring monthly rhythm before launch week.']]},
+duns:{lane:'Apps & stores',t:'Apple business developer account',own:['F','X'],win:'Aug 4 – Sep 25',dep:'—',done:'Company-level Apple developer account active, push-notification certificates issued, iPhone test device in hand by 12 Oct.',steps:[
+['F','File the D-U-N-S application this week; Apple requires it for a company account. External clock: 2–6 weeks — chased weekly.'],
+['F','Open the organization developer account the day the number arrives.'],
+['F','Issue the push-notification certificates for the build pipeline.'],
+['F','Have an iPhone test device in hand by 12 Oct — the iOS test cycle cannot start without hardware.']]},
+listings:{lane:'Apps & stores',t:'Store listings + privacy declarations',own:['E','F','L'],win:'Sep 21 – Oct 9',dep:'Public policy pages live',done:'Both store listings draft-complete — copy, screenshots, launch icon — with privacy declarations that match the actual product exactly.',steps:[
+['E','Google Play listing: copy, screenshots from the new UI, feature graphic, launch icon.'],
+['E','The privacy/data-safety forms declare honestly what the product does: camera-on-walks recording, live location during walks, media uploads, retention windows.'],
+['L','Counsel cross-checks the declarations against the privacy notice — they must match to the letter; a mismatch is a takedown risk.'],
+['E','App Store listing and privacy labels, plus a reviewer-notes pack: content-moderation story, location rationale, camera disclosure, and a working demo account.'],
+['F','Approve both listings at the Friday review before builds are uploaded.']]},
+easbuilds:{lane:'Apps & stores',t:'Production builds — both platforms',own:['E','F'],win:'Oct 12–23',dep:'Apple account + certificates · listings ready',done:'Android build live on the closed testing track and iOS on TestFlight, both smoke-tested with the final native modules.',steps:[
+['E','One build pair carries every final native module: push notifications, document upload, micro-animations.'],
+['E','Payment-module compatibility re-test on the new build; pin versions if anything is unstable — no upgrades after this build.'],
+['F','Sign and upload both; verify each build’s internal version stamp before any test result counts.'],
+['E','Internal smoke pass on both platforms: maps, video, payments, notifications.']]},
+iosqa:{lane:'Apps & stores',t:'iOS test cycle (TestFlight)',own:['F','E'],win:'Oct 26 – Nov 13',dep:'iOS build on TestFlight · iPhone in hand',done:'Full manual test pass on iPhone completed; every finding fixed or consciously waived in writing.',steps:[
+['F','Full pass on a real iPhone: browse → book → pay (small live amount), video consult, live walk map, boarding date-range, notifications.'],
+['E','Permission-prompt audit: camera, microphone, location, photos — the wording must match real usage.'],
+['E','Fix window: iOS-specific issues land here, never in the December freeze.'],
+['F','Exit review Fri 13 Nov: pass list and any waivers recorded.']]},
+appstore:{lane:'Apps & stores',t:'App Store review — the Apple clock',own:['F','X'],win:'submit Nov 16–24',dep:'iOS test cycle passed',done:'Approved by Fri 4 Dec — otherwise Fallback 2 fires: Android launches alone on 9 Dec and iOS releases the moment approval lands.',steps:[
+['F','Submit by Tue 24 Nov with the full reviewer pack: moderation story, live-location rationale, walk-camera disclosure and consent flow, demo account.'],
+['X','Apple’s review queue — planned with buffer for two rejection rounds.'],
+['F','Any rejection is answered the same day and resubmitted the same week.'],
+['F','Checkpoint Fri 4 Dec: approved → both platforms launch together; not approved → the fallback, and the date does not move.']]},
+machine:{lane:'Supply',t:'Build the recruitment pipeline',own:['F','E'],win:'Sep 8–15',dep:'Provider agreement near-final',done:'A working pipeline tracker whose stages mirror the in-app vetting funnel, with outreach scripts and a referral offer ready.',steps:[
+['E','Convert the provider research list into a live pipeline: contacted → interested → applied → safety exam → interview → approved.'],
+['F','Outreach scripts per service (walkers, groomers, vets, sitters) and a referral bonus for provider-brings-provider.'],
+['F','First 20 warm contacts queued for the opening week.']]},
+outreach:{lane:'Supply',t:'Outreach wave — ~140 contacts to a vetted cohort',own:['F'],win:'Sep 15 – Oct 16',dep:'Pipeline + signable agreement',done:'≥40 contacted by late Sep; ≥10 fully vetted and approved by 23 Oct — the pilot cohort.',steps:[
+['F','Neighbourhoods first: recruit only inside the 2–3 launch areas — density beats breadth.'],
+['F','Weekly interview blocks. Every provider passes the full vetting funnel: safety exam, interview, identity and bank verification. No shortcuts for launch pressure.'],
+['F','Track conversion against the 2.5× planning ratio; if behind at the checkpoint, shrink to two neighbourhoods rather than dilute quality.'],
+['E','A weekly funnel report at each Friday review: contacted / applied / examined / interviewed / approved.']]},
+bodycams:{lane:'Supply',t:'Bodycam fleet for walkers',own:['F','L'],win:'Oct 5–24',dep:'Walker approvals flowing',done:'8–10 cameras staged with a deposit process, tested end-to-end on a real walker. Every walk is recorded, retained 7 days, then auto-deleted — a trust asset no competitor offers.',steps:[
+['F','Procure 8–10 units with chargers and mounts; each serialised and logged.'],
+['L','Deposit clause and care terms added to the walker agreement.'],
+['F','Test the full issue-and-return flow with one real walker.'],
+['F','Charging and rotation logistics documented for the launch neighbourhoods.']]},
+ramp:{lane:'Supply',t:'Ramp to launch coverage',own:['F'],win:'Nov 2–27',dep:'Pilot cohort live',done:'Inside the launch neighbourhoods: 12–15 walkers · 12–18 groomers (≥5 home-service) · 4–6 vets · 6–10 sitters — every one with a live profile, photos, pricing, and working hours.',steps:[
+['F','Second outreach wave, fed by pilot word-of-mouth and provider referrals.'],
+['F','Every approved provider fully merchandised: profile page, photos, services priced, weekly hours set.'],
+['F','Every provider through the training walkthrough and safety exam before launch.'],
+['E','Coverage check per neighbourhood: can a customer anywhere in the launch area actually get served? Gaps flagged at Friday reviews.']]},
+clusters:{lane:'Demand · support',t:'Pick the neighbourhoods + open the waitlist',own:['F','E'],win:'Sep 7–18',dep:'—',done:'2–3 contiguous launch neighbourhoods named; waitlist page live with a small seed budget.',steps:[
+['F','Choose by Fri 11 Sep: contiguous, pet-dense areas serviceable by one supply pool.'],
+['E','Waitlist landing page capturing area, pet, and service interest — the first piece of measurable demand evidence.'],
+['F','Seed it through societies and pet communities (≤₹10k). Health marker: ~300 signups by late Nov.']]},
+partnerships:{lane:'Demand · support',t:'Society & vet-clinic partnerships',own:['F'],win:'Oct 6 – Nov 21',dep:'Neighbourhoods chosen',done:'At least six active referral channels inside the launch areas.',steps:[
+['F','Housing-society introductions and demo days in the launch neighbourhoods.'],
+['F','Vet-clinic cross-referrals: clinics refer grooming and walking; the platform refers consults back.'],
+['F','A shortlist of local pet creators for launch week.']]},
+support:{lane:'Demand · support',t:'Customer support + operational playbooks',own:['F','E'],win:'Oct 20 – Nov 6',dep:'—',done:'Support channel live with hours and an escalation matrix; five playbooks written — refunds, no-shows, incidents/pet-injury, complaints, boarding early-return — each exercised during the pilot.',steps:[
+['F','WhatsApp business support with published hours and a clear escalation matrix (who decides a refund at 9pm).'],
+['E','The refund/failure playbook: exactly what happens when a payment or gateway misbehaves, step by step.'],
+['E','No-show and replacement policy; incident, complaint, and pet-injury escalation; boarding early-return.'],
+['F','Every playbook is exercised at least once during the pilot — an untested playbook is a guess.']]},
+assets:{lane:'Demand · support',t:'Launch campaign',own:['F','E'],win:'Nov 9–27',dep:'Consented pilot photos',done:'The launch asset pack is frozen at the final checkpoint: store creatives, campaign copy, PR and creator plan.',steps:[
+['E','Before/after grooming imagery from consented pilot bookings — the highest-converting asset class in this category.'],
+['E','Launch copy and store feature graphics on the brand system.'],
+['F','PR and creator plan for launch week; society announcements queued.']]},
+r25s1:{lane:'Trust & conversion UI',t:'Phase 1 — Trust signals',own:['E','F'],win:'Sep 7–18',dep:'Design law locked (Aug)',done:'Verified/safety-certified badges, ratings, and a full price breakdown live in the app — every badge backed by a real verification, never decoration.',steps:[
+['E','Trust badges wired to real facts: “Safety-certified” appears only on a passed safety exam; “Verified” only on completed identity and bank checks. House rule: no badge without its backing fact.'],
+['E','A single ratings component used everywhere — cards, profiles, post-service.'],
+['E','The full price breakdown (service + travel + platform fee, GST-inclusive) shown before payment, straight from the server’s authoritative total.'],
+['F','Verified on device, then committed. Each phase ships only after on-device verification.']]},
+r25s2:{lane:'Trust & conversion UI',t:'Phase 2 — Booking momentum',own:['E','F'],win:'Sep 21 – Oct 2',dep:'Phase 1 shipped',done:'The browse-to-book flow reads at a glance: rating · distance · next-available on every card, a persistent book bar, curated home rails.',steps:[
+['E','Persistent “Book” bar with the running total always in reach.'],
+['E','Provider cards lead with the three facts customers decide on: rating, distance, next available slot.'],
+['E','Curated home rails (“Top-rated near you”, “New this week”).'],
+['F','Device verification; commit.']]},
+r25s3:{lane:'Trust & conversion UI',t:'Phase 3 — Live progress & repeat',own:['E','F'],win:'Oct 5–16',dep:'Phase 2 shipped',done:'Customers watch their booking progress live with photos, rebook in one tap, and get useful reminders.',steps:[
+['E','Live booking progress — booked → confirmed → on the way → in service → done — with photo updates, extending the machinery already proven on dog walks.'],
+['E','One-tap rebooking (“Book Simba with Meera again”) and gentle reminders (“vaccination due”).'],
+['F','Device verification; commit. The trust layer is complete for the pilot.']]},
+gap20:{lane:'Trust & conversion UI',t:'Boarding refund fix (awaits the tax opinion)',own:['E','CA','F'],win:'one week, Oct 5–16',dep:'Boarding tax opinion (due 30 Sep — Fallback 1’s clock)',done:'A paid boarding request cancelled before the sitter accepts is fully self-serve refundable, platform fee included.',steps:[
+['CA','The tax opinion settles whether the platform fee’s tax point can move from booking to sitter-acceptance.'],
+['E','Build the pre-acceptance cancellation path to the ruled treatment; align boarding with the behaviour slots already have.'],
+['E','Automated tests plus an on-device proof before it ships.'],
+['F','If 30 Sep passes unresolved: Fallback 1 — boarding moves to January, everything else launches unchanged.']]},
+g1:{lane:'Checkpoint',t:'C1 — Fri 28 Aug · foundation closed, every clock running',own:['F','E'],win:'Fri 28 Aug',dep:'',done:'The audit’s last engineering item is closed and all five external processes are running with dates in writing.',steps:[
+['E','Database foundation merged; rebuild rehearsal passed.'],
+['F','Counsel engaged with a written delivery schedule.'],
+['F','CA briefed; payment-gateway verification and Apple filings submitted; gig-worker path confirmed.'],
+['F','The pre-pilot engineering punch list agreed from the audit’s remaining recommendations.']]},
+g2:{lane:'Checkpoint',t:'C2 — Fri 25 Sep · production exists, recruitment is live',own:['F','E'],win:'Fri 25 Sep',dep:'',done:'Production rebuilt and verified; provider agreement signable; outreach running; trust-UI phases 1–2 shipped. Boarding’s tax opinion is due five days later.',steps:[
+['F','Production environment live, verified, recovery-drilled.'],
+['L','Provider agreement signable; policies final or dated.'],
+['F','≥40 supply contacts made, interviews scheduled.'],
+['E','Trust-UI phases 1 and 2 verified on device.']]},
+g3:{lane:'Checkpoint',t:'C3 — Fri 23 Oct · the money and the apps are real',own:['F','E'],win:'Fri 23 Oct',dep:'',done:'Live payments verified end-to-end with a real transaction; both store builds in testing; ten vetted providers; support ready.',steps:[
+['F','Live gateway verified; invoice numbering confirmed starting at 1.'],
+['F','The first real transaction: paid, invoiced, completed, refunded — books at zero discrepancy.'],
+['E','Security hardening complete; both builds uploaded.'],
+['F','Pilot cohort of ≥10 vetted providers; support channel and playbook v1 live.']]},
+g4:{lane:'Checkpoint',t:'C4 — Fri 27 Nov · the pilot proves the machine',own:['F','E','CA'],win:'Fri 27 Nov',dep:'',done:'Volume, money-truth, operations, and supply all proven with real customers — and the iOS decision is made.',steps:[
+['F','≥40 real paid bookings, including ≥2 boarding stays (if boarding is in).'],
+['E','Books reconcile to zero three Fridays running; no unresolved critical incident.'],
+['F','Launch coverage met in-neighbourhood; ratings healthy.'],
+['CA','Marketplace tax filing dry run complete.'],
+['F','iOS approved — or Fallback 2 is exercised here, calmly.']]},
+g5:{lane:'Checkpoint',t:'C5 — Fri 4 Dec · go / no-go',own:['F'],win:'Fri 4 Dec',dep:'',done:'GO → staged rollout → launch Wed 9 Dec. NO-GO → the pre-agreed slip ladder: 11 Dec → week-3 Dec at the outside → else 6 Jan.',steps:[
+['E','Freeze held since Mon 1 Dec; full test pass on the frozen build.'],
+['F','Launch checklist: all green, or waived in writing with reasons.'],
+['F','The decision — recorded and dated.']]},
+tboard:{lane:'Pre-agreed fallback',t:'Fallback 1 — boarding’s tax opinion',own:['CA','F'],win:'deadline Wed 30 Sep',dep:'',done:'Agreed in advance so September never becomes a negotiation.',steps:[
+['CA','One open tax question: cancelling a paid boarding request before the sitter accepts should refund the platform fee too — which moves the fee’s tax point. It needs a formal position; the sixteen positions already settled don’t cover it.'],
+['F','Either the CA settles it by 30 Sep, or the founder revisits the underlying refund ruling — both count as resolution.'],
+['F','Unresolved on 1 Oct → boarding ships in January; grooming, walking, and vet launch on 9 Dec unchanged.']]},
+tios:{lane:'Pre-agreed fallback',t:'Fallback 2 — Apple’s approval',own:['F','X'],win:'checkpoint Fri 4 Dec',dep:'',done:'Agreed in advance so Apple’s queue cannot move the launch.',steps:[
+['F','Submit by 24 Nov with buffer for two rejection rounds and same-day responses.'],
+['F','Approved by 4 Dec → both platforms launch together on 9 Dec.'],
+['F','Not approved → Android launches alone on 9 Dec; iOS releases the moment approval lands. The date does not move.']]},
+launch:{lane:'The day',t:'🚀 Launch — Wednesday 9 December 2026',own:['F','E'],win:'9 Dec, hypercare through mid-Dec',dep:'C5 = GO',done:'Live in the launch neighbourhoods with books reconciling to zero at the end of week one.',steps:[
+['F','Staged rollout through the day (20% → 100%); iOS live if approved.'],
+['F','Society, clinic, and creator announcements fire; the waitlist converts with a launch offer.'],
+['E','Hypercare: daily reconciliation watch, error triage, support escalations.'],
+['F','Fri 11 Dec: week-one numbers vs the pilot baseline — the first post-launch review.']]}
+};
+const sheet=document.getElementById('sheet'),bd=document.getElementById('sheetBody'),
+tt=document.getElementById('sheetTitle'),kk=document.getElementById('sheetKicker'),mm=document.getElementById('sheetMeta');
+let selEl=null;
+function chip(o){return '<span class="chip '+o+'">'+NAMES[o]+'</span>';}
+function open(id,el){
+  const d=D[id]; if(!d) return;
+  kk.textContent=d.lane; tt.textContent=d.t;
+  mm.innerHTML=d.own.map(chip).join('')+' <span class="chip win">'+d.win+'</span>';
+  let h='';
+  if(d.dep) h+='<div class="dep">Depends on: '+d.dep+'</div>';
+  h+='<div class="done"><b>Done when:</b> '+d.done+'</div>';
+  h+='<h4>The steps</h4><ol class="steps">'+d.steps.map(s=>'<li>'+s[1]+' '+chip(s[0])+'</li>').join('')+'</ol>';
+  bd.innerHTML=h; bd.scrollTop=0;
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+  if(selEl) selEl.classList.remove('sel');
+  selEl=el&&el.classList&&el.classList.contains('bar')?el:null;
+  if(selEl) selEl.classList.add('sel');
+}
+function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');if(selEl){selEl.classList.remove('sel');selEl=null;}}
+document.querySelectorAll('[data-id]').forEach(el=>{
+  el.addEventListener('click',e=>{e.stopPropagation();open(el.dataset.id,el);});
+  if(el.classList.contains('gate')||el.classList.contains('launch')){el.setAttribute('tabindex','0');el.setAttribute('role','button');
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.id,el);}});}
+});
+document.getElementById('sheetClose').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+document.addEventListener('click',e=>{if(sheet.classList.contains('open')&&!sheet.contains(e.target))close();});
+</script>
+</body></html>
