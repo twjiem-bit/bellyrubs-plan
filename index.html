@@ -117,7 +117,7 @@
     <div class="lane"><div class="name">Apps & stores<small>Android + iOS</small></div>
       <div class="cells">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <button class="bar outline" data-id="duns" style="left:1.2%;width:9.8%">Apple business account</button>
+        <button class="bar outline" data-id="duns" style="left:1.2%;width:9.8%">store business accounts</button>
         <button class="bar ink" data-id="listings" style="left:37.4%;width:9.8%">listings + privacy declarations</button>
         <button class="bar ink" data-id="easbuilds" style="left:47.7%;width:9.8%">production builds ×2</button>
         <button class="bar ink" data-id="iosqa" style="left:58%;width:14.5%">iOS test cycle</button>
@@ -230,33 +230,33 @@ freeze:{lane:'Critical path',t:'Code freeze → readiness review → launch',own
 ['F','If a slip is ever needed: Fri 11 Dec first, week-3 December at the outside, else 6 Jan — decided at a checkpoint, never drifted into.']]},
 externals:{lane:'Legal · Tax · Govt',t:'Start every external clock',own:['F','L','CA','X'],win:'Aug 4–28',dep:'—',done:'All five external processes are running with dates in writing by the first checkpoint (Fri 28 Aug).',steps:[
 ['F','Brief counsel: public policy pages first (terms, privacy, refunds) — they gate both the payment gateway and the app-store listings — then consent texts, then the provider agreement.'],
-['F','File for the D-U-N-S number that unlocks Apple’s business developer account.'],
+['F','File for the D-U-N-S number that unlocks the business developer account on BOTH app stores — Apple and Google Play.'],
 ['F','Open the payment gateway’s live-verification file: entity documents, bank proof, policy-page plan.'],
 ['F','Book the CA for two items: the boarding tax opinion (Fallback 1’s clock) and written GST rate confirmation per service category.'],
-['F','Confirm the registration path for the new gig-worker labour codes.']]},
+['F','Start the aggregator / gig-worker registration now — a live legal requirement, not a research item: the national registration deadline has already passed.']]},
 legalfinal:{lane:'Legal · Tax · Govt',t:'Policies final · GST rates confirmed · boarding tax opinion',own:['L','CA','F'],win:'Sep 1 – Oct 3',dep:'Counsel briefed in Aug',done:'Public policies live on the domain; provider agreement signable; GST rates confirmed in writing; boarding tax opinion delivered by 30 Sep.',steps:[
 ['L','Provider agreement ready for first signings by Fri 19 Sep — supply recruitment cannot close without it.'],
 ['L','Public policy pages final and hosted by Fri 3 Oct; the app’s consent records point at the final versions.'],
 ['CA','Written confirmation of GST treatment per service category — the pricing engine is configured to the letter of it.'],
 ['CA','The boarding tax opinion by Wed 30 Sep: whether the platform fee’s tax point can move from booking to acceptance. Unresolved → Fallback 1 (boarding ships January).'],
 ['E','Swap every placeholder legal text in the app for the counsel-approved versions, with version stamps.']]},
-labour:{lane:'Legal · Tax · Govt',t:'Gig-worker compliance under the new labour codes',own:['F','X','E'],win:'Sep 28 – Nov 6',dep:'Registration path confirmed in Aug',done:'Platform registered as an aggregator; walker onboarding automatically performs the mandatory gig-worker registration and exit reporting.',steps:[
-['F','File the aggregator registration by Fri 10 Oct — a government clock, so it starts early with buffer.'],
-['E','Wire the mandatory real-time gig-worker registration and exit reporting into walker onboarding and offboarding.'],
-['E','Model the potential welfare-levy exposure (up to 5% of gig payouts) in the financial plan so it never arrives as a surprise.'],
+labour:{lane:'Legal · Tax · Govt',t:'Gig-worker compliance — a live legal mandate',own:['F','X','E'],win:'register now; integration live before pilot',dep:'Mandate already in force — national deadline passed mid-2026',done:'Platform registered as an aggregator, and walker onboarding automatically performs the mandatory real-time gig-worker registration and exit reporting — live before any walker takes a paid pilot booking.',steps:[
+['F','Register as an aggregator now — no longer a research item: the national gig-worker registration deadline (June 2026) has already passed, so the requirement is live and carries statutory penalties.'],
+['E','Build the mandatory real-time gig-worker registration and exit reporting into walker onboarding and offboarding — a real engineering integration, scheduled live before pilot walkers start earning.'],
+['E','Model the welfare-levy exposure (up to 5% of gig payouts) in the financial plan so it never arrives as a surprise.'],
 ['F','Keep the Maharashtra gig-workers bill on the weekly watch list — its final form could add a fourth payout deduction line.']]},
 gstr8:{lane:'Legal · Tax · Govt',t:'Monthly marketplace tax-filing rhythm',own:['CA','F'],win:'Nov 16–30',dep:'Real pilot transactions to file against',done:'A dry run of the monthly marketplace filing (TCS/GSTR-8) is completed on November’s data and reconciles to the platform ledger exactly.',steps:[
 ['CA','Scope the monthly retainer: marketplace tax collection (0.5% on registered-partner payouts) and its filing calendar.'],
 ['CA','Dry-run the filing on pilot data by Mon 30 Nov.'],
 ['E','Reconciliation check: the platform’s tax ledger vs the filing draft, to the paisa.'],
 ['F','Lock the recurring monthly rhythm before launch week.']]},
-duns:{lane:'Apps & stores',t:'Apple business developer account',own:['F','X'],win:'Aug 4 – Sep 25',dep:'—',done:'Company-level Apple developer account active, push-notification certificates issued, iPhone test device in hand by 12 Oct.',steps:[
-['F','File the D-U-N-S application this week; Apple requires it for a company account. External clock: 2–6 weeks — chased weekly.'],
-['F','Open the organization developer account the day the number arrives.'],
+duns:{lane:'Apps & stores',t:'Business developer accounts — both app stores',own:['F','X'],win:'Aug 4 – Sep 25',dep:'—',done:'Company-level developer accounts active on BOTH stores, push-notification certificates issued, iPhone test device in hand by 12 Oct.',steps:[
+['F','File the D-U-N-S application this week — one number unlocks the company account on BOTH stores (Apple and Google Play), so it is the single longest-lead item that gates both and goes first. External clock: 2–6 weeks — chased weekly.'],
+['F','Open the organization developer accounts the day the number arrives. Fallback: if it lags, iOS can still ship under the existing individual account (the company seller-name is a preference, not a launch blocker) and convert later.'],
 ['F','Issue the push-notification certificates for the build pipeline.'],
 ['F','Have an iPhone test device in hand by 12 Oct — the iOS test cycle cannot start without hardware.']]},
 listings:{lane:'Apps & stores',t:'Store listings + privacy declarations',own:['E','F','L'],win:'Sep 21 – Oct 9',dep:'Public policy pages live',done:'Both store listings draft-complete — copy, screenshots, launch icon — with privacy declarations that match the actual product exactly.',steps:[
-['E','Google Play listing: copy, screenshots from the new UI, feature graphic, launch icon.'],
+['E','Google Play: register the developer account as an ORGANIZATION (using the D-U-N-S number) to skip the new ~2–3-week closed-testing gate that applies only to personal accounts — then listing copy, screenshots from the new UI, feature graphic, launch icon.'],
 ['E','The privacy/data-safety forms declare honestly what the product does: camera-on-walks recording, live location during walks, media uploads, retention windows.'],
 ['L','Counsel cross-checks the declarations against the privacy notice — they must match to the letter; a mismatch is a takedown risk.'],
 ['E','App Store listing and privacy labels, plus a reviewer-notes pack: content-moderation story, location rationale, camera disclosure, and a working demo account.'],
