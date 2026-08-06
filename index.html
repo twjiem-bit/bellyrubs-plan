@@ -95,7 +95,7 @@
     <div class="lane"><div class="name">Critical path<small>platform → money → customers</small></div>
       <div class="cells">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <button class="bar teal" data-id="db001" style="left:1.2%;width:14.5%">database foundation</button>
+        <button class="bar teal" data-id="db001" style="left:1.2%;width:14.5%">✓ database foundation</button>
         <button class="bar teal" data-id="prodenv" style="left:16.4%;width:14.5%">production + recovery drill</button>
         <button class="bar teal" data-id="rzpbuilds" style="left:47.7%;width:9.8%">payments live + builds</button>
         <button class="bar teal" data-id="smoke" style="left:58%;width:9.8%">first real transaction</button>
@@ -189,7 +189,7 @@
 <script>
 const NAMES={F:'Founder',E:'Engineering',CA:'CA',L:'Legal',X:'External'};
 const D = {
-db001:{lane:'Critical path',t:'Database foundation — closing the audit’s last engineering item',own:['E','F'],win:'Aug 4–22',dep:'Independent technical review (Jul 2026) — 5 of its 6 critical items already closed; this is the sixth',done:'The entire production database can be rebuilt from version-controlled code on a fresh machine, and an automated verification confirms the rebuild matches the approved design exactly.',steps:[
+db001:{lane:'Critical path',t:'Database foundation — closing the audit’s last engineering item',own:['E','F'],win:'Aug 4–22',dep:'Independent technical review (Jul 2026) — 5 of its 6 critical items already closed; this is the sixth',done:'✅ COMPLETE — merged to main 6 Aug 2026, the last engineering item from the July review closed. The entire production database rebuilds from version-controlled code on a fresh machine, and an automated verification confirms the rebuild matches the approved design exactly (proven on a throwaway cloud project).',steps:[
 ['E','Apply the five approved database corrections in the test environment — each one goes through a change-control gate with a backup taken first and the founder approving individually.'],
 ['F','Sign off the data-access permissions matrix: which data the app may read directly, and which must go through the server. This is the security backbone.'],
 ['E','Cut the canonical baseline: a small set of files that rebuild the entire database schema from empty — the permanent foundation for production.'],
