@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellyrubs — Legal Ops · the self-serve agreement stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23282E; --inkSoft:#565E66; --inkFaint:#7C848C; --paper:#FAF7F2; --surface:#FFF;
+    --cream:#EFEAE0; --line:#EBE4D9; --teal:#0C7268; --tealAction:#0C6E63; --tealText:#0A6157;
+    --clay:#CE6F55; --clayWash:#F9EBE4; --aqua:#CFE7E1; --aquaWash:#E9F2EF; --gold:#B0862E; --goldWash:#F5EDD8;
+    --ui:"Plus Jakarta Sans",system-ui,sans-serif; --disp:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui)}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 90px}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.4px}
+  .kicker{font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--tealText)}
+  .sub{color:var(--inkSoft);margin:6px 0 0;font-size:15px;max-width:82ch}
+  .pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);margin:10px 6px 0 0;cursor:pointer}
+  .pill.warn{background:var(--goldWash);border-color:#e0cd96;color:#7a5c1c}
+  .pill.teal{background:var(--aquaWash);border-color:var(--aqua);color:var(--tealText)}
+  a.pill{text-decoration:none;color:var(--tealText)}
+  .hint{margin:14px 0 0;font-size:12.5px;color:var(--tealText);font-weight:700}
+  .board{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(35,40,46,.05);overflow-x:auto;padding:18px 16px 22px}
+  .grid{min-width:980px;position:relative}
+  .months{display:grid;grid-template-columns:170px repeat(19,1fr);font-size:10.5px;color:var(--inkFaint);font-weight:800;letter-spacing:.6px;text-transform:uppercase}
+  .months div{padding:2px 0;text-align:center;border-left:1px dashed var(--line)}
+  .months div.lbl{border:0;text-align:left}
+  .lane{display:grid;grid-template-columns:170px repeat(19,1fr);align-items:center;min-height:46px;border-top:1px solid var(--line);position:relative}
+  .lane:first-of-type{border-top:0}
+  .lane .name{font-size:12.5px;font-weight:800;color:var(--ink);padding-right:10px;line-height:1.25}
+  .lane .name small{display:block;font-weight:600;color:var(--inkFaint);font-size:10.5px}
+  .cells{grid-column:2 / span 19;display:grid;grid-template-columns:repeat(19,1fr);position:relative;height:100%;min-height:46px}
+  .cells i{border-left:1px dashed var(--line);height:100%}
+  .bar{position:absolute;top:50%;transform:translateY(-50%);height:18px;border-radius:999px;font-size:9.5px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;overflow:hidden;cursor:pointer;border:0;font-family:var(--ui);transition:box-shadow .12s}
+  .bar:hover{box-shadow:0 0 0 3px rgba(35,40,46,.18)}
+  .bar:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .bar.sel{box-shadow:0 0 0 3px var(--ink)}
+  .bar.teal{background:var(--tealAction)} .bar.ink{background:var(--ink)} .bar.clay{background:var(--clay);color:#3a2016}
+  .bar.gold{background:var(--gold)} .bar.aqua{background:var(--aqua);color:var(--tealText)}
+  .bar.outline{background:var(--surface);border:1.5px dashed var(--inkFaint);color:var(--inkSoft)}
+  .gate{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--gold);z-index:3;cursor:pointer}
+  .gate span{position:absolute;top:-16px;left:-14px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--gold);background:var(--paper);padding:0 3px}
+  .launch{position:absolute;top:-10px;bottom:-10px;width:0;border-left:3px solid var(--clay);z-index:4;cursor:pointer}
+  .launch span{position:absolute;top:-20px;left:-8px;font-size:15px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:11.5px;color:var(--inkSoft);align-items:center}
+  .sw{display:inline-block;width:22px;height:10px;border-radius:999px;margin-right:5px;vertical-align:middle}
+  .foot{margin-top:26px;font-size:11.5px;color:var(--inkFaint);border-top:1px solid var(--line);padding-top:14px}
+  #sheet{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--line);box-shadow:-14px 0 40px rgba(35,40,46,.16);transform:translateX(105%);transition:transform .18s ease;z-index:50;display:flex;flex-direction:column}
+  #sheet.open{transform:none}
+  #sheetHead{padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+  #sheetKicker{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--tealText)}
+  #sheetTitle{font-family:var(--disp);font-size:21px;font-weight:700;margin:4px 34px 6px 0;line-height:1.2}
+  #sheetMeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip{font-size:10.5px;font-weight:800;padding:2px 9px;border-radius:999px}
+  .chip.F{background:var(--clayWash);color:#9c4a30;border:1px solid #eccfc2}
+  .chip.E{background:var(--aquaWash);color:var(--tealText);border:1px solid var(--aqua)}
+  .chip.CA{background:var(--goldWash);color:#7a5c1c;border:1px solid #e0cd96}
+  .chip.L{background:var(--goldWash);color:#7a5c1c;border:1px dashed #cfa94d}
+  .chip.X{background:var(--cream);color:var(--inkSoft);border:1px solid var(--line)}
+  .chip.win{background:var(--surface);color:var(--ink);border:1px solid var(--line);font-family:var(--mono);font-weight:600}
+  #sheetBody{padding:14px 20px 26px;overflow-y:auto;font-size:13.5px;color:var(--inkSoft);line-height:1.5}
+  #sheetBody .dep{font-size:12px;color:var(--inkFaint);margin:2px 0 10px}
+  #sheetBody .done{background:var(--aquaWash);border:1px solid var(--aqua);border-radius:12px;padding:9px 12px;font-size:12.5px;color:var(--tealText);margin:0 0 14px}
+  #sheetBody .done b{color:var(--tealText)}
+  #sheetBody h4{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--inkFaint);margin:0 0 8px}
+  ol.steps{margin:0;padding-left:0;list-style:none;counter-reset:st}
+  ol.steps li{counter-increment:st;position:relative;padding:0 0 10px 34px;margin:0}
+  ol.steps li::before{content:counter(st);position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:8px;background:var(--cream);color:var(--ink);font-family:var(--mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  ol.steps li .chip{margin-left:6px;vertical-align:1px}
+  ol.steps b{color:var(--ink)}
+  #sheetClose{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--inkSoft);font-size:15px;cursor:pointer}
+  #sheetClose:hover{background:var(--cream)}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="kicker">Bellyrubs · legal ops · companion to the launch plan</div>
+  <h1>The self-serve agreement stack</h1>
+  <p class="sub">How every agreement, signature, and identity check gets done before 9 December — <b>with no retainers, no sales processes, and no dependency on any single vendor</b>. Drafting is bought from pay-per-document online legal services; signing runs through a government-licensed e-signature rail consumed as a self-serve API; every executed agreement is archived in Bellyrubs&rsquo; own encrypted store. Three fallbacks are agreed in advance, so none of it can move the launch date.</p>
+  <span class="pill teal" data-id="principle">◆ The self-serve principle — read this first</span>
+  <span class="pill warn" data-id="tdraft">⚠ Fallback — drafts late on 15 Sep</span>
+  <span class="pill warn" data-id="taadhaar">⚠ Fallback — Aadhaar not proven by 1 Nov</span>
+  <span class="pill warn" data-id="tsign">⚠ Fallback — signing UI not proven by 15 Nov</span>
+  <a class="pill" href="index.html">← Back to the launch plan</a>
+  <p class="hint">▸ Click any bar, fallback line, or pill to see what gets done, by whom, and how it&rsquo;s verified.</p>
+
+  <div class="board"><div class="grid">
+    <div class="months">
+      <div class="lbl"></div>
+      <div>A3</div><div>A10</div><div>A17</div><div>A24</div><div>A31</div>
+      <div>S7</div><div>S14</div><div>S21</div><div>S28</div>
+      <div>O5</div><div>O12</div><div>O19</div><div>O26</div>
+      <div>N2</div><div>N9</div><div>N16</div><div>N23</div><div>N30</div><div>D7</div>
+    </div>
+
+    <div class="lane"><div class="name">Agreements — drafted online<small>pay-per-document services · no retainers</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar gold" data-id="draftorder" style="left:6.4%;width:14.5%">drafting order + full brief</button>
+        <button class="bar gold" data-id="drafts" style="left:21.8%;width:9.8%">drafts + stamp duty</button>
+        <button class="bar outline" data-id="review" style="left:32.1%;width:9.8%">one bounded review</button>
+        <button class="bar ink" data-id="lockdocs" style="left:42.6%;width:9.8%">templates final</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Policies &amp; consents<small>gates payments + both app stores</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar gold" data-id="policypages" style="left:6.4%;width:19.5%">public policy pages — the gating clock</button>
+        <button class="bar teal" data-id="consenttexts" style="left:26.9%;width:14.5%">consent texts into the app</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Signing platform &amp; in-app rail<small>self-serve API · in launch scope</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar teal" data-id="sandbox" style="left:6.4%;width:24.7%">platform sandbox — proof, then lock</button>
+        <button class="bar teal" data-id="agreementrail" style="left:47.7%;width:19.5%">in-app signing built into onboarding</button>
+        <button class="bar clay" data-id="cohortsign" style="left:68.6%;width:14.5%">founding partners sign</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Partner identity checks<small>partners only — customers never</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar aqua" data-id="vetreg" style="left:37.4%;width:9.8%">vet registration check</button>
+        <button class="bar teal" data-id="panapi" style="left:47.7%;width:9.8%">PAN goes API</button>
+        <button class="bar teal" data-id="aadhaarp" style="left:58%;width:9.8%">Aadhaar — partners only</button>
+      </div>
+    </div>
+
+    <div class="lane"><div class="name">Registrations &amp; filings<small>shared clocks — also on the launch plan</small></div>
+      <div class="cells">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <button class="bar outline" data-id="gig" style="left:6.4%;width:19.5%">gig-worker registration (live mandate)</button>
+        <button class="bar gold" data-id="filings" style="left:26.9%;width:19.5%">company + state filings</button>
+      </div>
+    </div>
+
+    <div class="gate" data-id="tdraft" style="left:33.5%"><span>TD</span></div>
+    <div class="gate" data-id="taadhaar" style="left:68%"><span>TA</span></div>
+    <div class="gate" data-id="tsign" style="left:76%"><span>TS</span></div>
+    <div class="launch" data-id="launch" style="left:97.8%"><span>🚀</span></div>
+  </div>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--tealAction)"></span>build &amp; integration</span>
+    <span><span class="sw" style="background:var(--gold)"></span>legal · filings · external clocks</span>
+    <span><span class="sw" style="background:var(--ink)"></span>locked decisions</span>
+    <span><span class="sw" style="background:var(--aqua)"></span>verification steps</span>
+    <span><span class="sw" style="background:var(--clay)"></span>real signatures</span>
+    <span><span class="sw" style="background:var(--surface);border:1.5px dashed var(--inkFaint)"></span>external / decision</span>
+    <span style="color:var(--gold);font-weight:800">│ TD · TA · TS pre-agreed fallbacks</span>
+  </div>
+  </div>
+
+  <div class="foot">Interactive legal-ops plan · updated at the weekly Friday review alongside the <a href="index.html" style="color:var(--tealText);font-weight:700">launch plan</a>. Owners: <b>Founder</b> · <b>Engineering</b> · <b>Legal</b> (bounded reviews only) · <b>CA</b> (tax) · <b>External</b> (licensed clocks). Governance worth knowing: the founder is the sole actor on production, payments, and every vendor account; engineering never holds credentials; every signed agreement is archived in Bellyrubs&rsquo; own encrypted, exportable store — a vendor is never the only place an executed agreement exists.</div>
+</div>
+
+<aside id="sheet" aria-hidden="true">
+  <button id="sheetClose" aria-label="Close">✕</button>
+  <div id="sheetHead">
+    <div id="sheetKicker"></div>
+    <div id="sheetTitle"></div>
+    <div id="sheetMeta"></div>
+  </div>
+  <div id="sheetBody"></div>
+</aside>
+
+<script>
+const NAMES={F:'Founder',E:'Engineering',CA:'CA',L:'Legal',X:'External'};
+const D = {
+principle:{lane:'How this plan works',t:'The self-serve principle',own:['F'],win:'standing rule',dep:'',done:'Every external service in this plan is a pay-online, self-serve product: published pricing, published documentation, card checkout, no sales calls, no negotiated contracts, no relationship to maintain.',steps:[
+['F','One layer is legally irreducible: a valid electronic signature in India must be issued through a government-licensed certifying chain (the IT Act recognises electronic contracts, but the licensed chain is what makes a signature a signature). That layer cannot be self-hosted — so it is consumed as a self-serve API utility instead.'],
+['E','Dependency containment, by design: the signing platform sits behind a thin adapter in our own code, so it can be swapped; bulk export is proven in sandbox before the first real signature; and every executed agreement, audit certificate, and stamp record is archived in Bellyrubs&rsquo; own encrypted store.'],
+['F','Identity note: Aadhaar-based identity verification and an Aadhaar eSign are different things. Verification checks who someone is; eSign creates the regulated signature. This plan uses hosted flows for both — Bellyrubs never receives or stores an Aadhaar number, OTP, or biometric, only the lawful verification result.'],
+['F','Customers never touch any of this. Customer terms remain recorded click-through acceptance inside the app — already built, with the accepted version stamped on every booking.']]},
+draftorder:{lane:'Agreements — drafted online',t:'Place the drafting order — pay online, attach the full brief',own:['F','X'],win:'Aug 10–28',dep:'—',done:'A pay-per-document online legal service is engaged with a dated delivery schedule, and the order explicitly includes written stamp-duty classification for every document.',steps:[
+['F','Buy the agreement set from an online drafting service (card checkout, fixed price): the Provider Partner Agreement, per-service schedules (grooming, walking, boarding), the Veterinarian Professional Agreement, and the separate consents — background checks, camera-on-walks, live location, recorded consults.'],
+['F','Attach the complete brief so nothing generic comes back: the marketplace&rsquo;s role, provider independence and employment-classification risk, pet injury/illness/escape, vet escalation and emergency authorisation, two-way ratings (partners see a customer&rsquo;s rating; that must be disclosed), suspension and termination, indemnities and disputes.'],
+['F','Insist the quote includes a written stamp-duty classification per document plus Maharashtra e-stamping guidance. Electronic signing does not remove stamp duty — an under-stamped agreement is the classic silent failure of template purchases.'],
+['X','The service&rsquo;s lawyers draft; the clock is theirs. Delivery target in writing: Fri 11 Sep.']]},
+drafts:{lane:'Agreements — drafted online',t:'Drafts + stamp-duty classifications delivered',own:['X','F'],win:'Sep 1–11',dep:'Drafting order placed with a dated schedule',done:'Every agreement draft and its written stamp classification is in hand by Fri 11 Sep — checked against fallback TD on Tue 15 Sep.',steps:[
+['X','The drafting service delivers the full set with the per-document stamp positions.'],
+['F','Read-through against the brief: every listed risk has a clause; nothing contradicts the sixteen settled tax positions or the refund rules already built into the product.'],
+['F','Anything missing goes back inside the fixed-price revision window — most services include one.']]},
+review:{lane:'Agreements — drafted online',t:'One bounded review pass (founder&rsquo;s call — cheap insurance, not a loop)',own:['L','F'],win:'Sep 14–25',dep:'Drafts in hand',done:'A single fixed-fee review by the already-engaged counsel confirms the three marketplace-specific risks are handled; one round of edits lands; done.',steps:[
+['L','One review, three questions: does anything create employment-classification exposure for providers; is pet-injury liability allocated the way the insurance and safety story assumes; are the tax and refund clauses consistent with the positions the CA has settled in writing.'],
+['F','This is deliberately bounded — one email out, one opinion back, one edit round. It is insurance against the known weakness of bought templates, not a return to retainer drafting. Skippable by founder decision.'],
+['F','Edits folded in; the set moves to final.']]},
+lockdocs:{lane:'Agreements — drafted online',t:'Templates final · signing method locked per document',own:['F','E'],win:'Sep 21 – Oct 2',dep:'Drafts (and review, if taken) complete',done:'Every document has a final version number and a locked execution method — nothing about &ldquo;how we sign&rdquo; is improvised later.',steps:[
+['F','Locked map: customer terms, privacy, cancellation = recorded click-through in the app (already live, version-stamped per booking). Provider and vet agreements + schedules = regulated eSign. Camera / location / KYC consents = separate explicit consents, never buried in the main agreement. Settlements or waivers, if ever needed = case-by-case lawyer review.'],
+['E','Template versions loaded into the agreements vault so the in-app rail generates from the exact approved text — never a copy-paste.'],
+['F','E-stamp values per the written classifications, ready for the signing rail.']]},
+policypages:{lane:'Policies & consents',t:'Public policy pages — the clock that gates payments and both stores',own:['L','F'],win:'Aug 10 – Sep 11',dep:'Already in flight with counsel',done:'Terms, privacy, refund and cancellation pages live on the domain — the payment gateway&rsquo;s live verification and both app-store listings all require them.',steps:[
+['F','These stay with the counsel already engaged — the one existing legal relationship, kept for the one deliverable that gates three external processes at once.'],
+['F','One line added to the same message: the ratings disclosure. Ratings are two-way, and partners see a customer&rsquo;s aggregate rating — the privacy notice must say so plainly.'],
+['L','Pages delivered; hosted on the domain; the payment gateway&rsquo;s verification file and both store listings point at them.'],
+['E','The app&rsquo;s consent records point at the final versions with version stamps.']]},
+consenttexts:{lane:'Policies & consents',t:'Consent texts drop into rails the app already has',own:['E','L'],win:'Sep 7–25',dep:'Texts delivered with the drafting order / policy pages',done:'Every placeholder consent in the app is replaced by the approved wording, version-stamped — a text swap, not a build.',steps:[
+['E','The consent machinery (recorded consents, versioning, data-rights requests, retention purge) is already built and tested — this step only replaces placeholder wording.'],
+['E','Camera-on-walks, live location, recorded video consults, background-check and KYC consents each get their approved text and a version stamp.'],
+['L','Cross-check: what the consents say must match what the privacy pages say and what the product actually does — a mismatch is a store-takedown risk.']]},
+sandbox:{lane:'Signing platform & in-app rail',t:'Pick the signing platform from its documentation — then prove it in sandbox',own:['F','E'],win:'Aug 10 – Sep 11 · locked Fri 25 Sep',dep:'—',done:'One platform is locked, chosen from published documentation and a working sandbox — no sales process entered.',steps:[
+['F','Open sandbox accounts online (card and keyboard, minutes each) with two candidates — the front-runner publishes a React Native integration kit, which matters for the in-app rail.'],
+['E','Prove the full journey on fake data with no real stamps: fill a template → apply a test e-stamp → run the signing journey → receive the server-to-server completion call → download the signed PDF and its audit certificate → validate both.'],
+['E','Prove bulk export while nothing is at stake: all documents and audit trails out via API. If export is awkward in sandbox, that is disqualifying — the archive rule is non-negotiable.'],
+['F','Check from public documentation: the platform&rsquo;s licensed certifying chain, hosting locations, Aadhaar-data handling and deletion. One support email allowed; a sales call is a red flag by itself.'],
+['F','Platform locked Fri 25 Sep. The same account&rsquo;s identity APIs (PAN, bank, Aadhaar) are evaluated in the same pass — one vendor, several long-standing to-dos.']]},
+agreementrail:{lane:'Signing platform & in-app rail',t:'The in-app signing rail — built into partner onboarding',own:['E','F'],win:'Oct 5–30',dep:'Platform locked · templates final',done:'A new partner reviews and signs their agreement inside onboarding; the signed document and its full evidence pack are archived automatically; no partner can go live without the required signed set.',steps:[
+['E','The agreements vault: template versions, each partner&rsquo;s documents, the document hash, transaction identifiers, the signed PDF, the audit certificate, and the e-stamp record — archived in Bellyrubs&rsquo; own encrypted store. The platform keeps its operational copy; it is never the only copy.'],
+['E','Completion is trusted only from the platform&rsquo;s signed server-to-server confirmation — never from the phone&rsquo;s &ldquo;success&rdquo; screen. The exact trust rule already proven on payments applies unchanged.'],
+['E','The activation gate: a partner cannot take bookings until the required agreements are signed — joining the bank-account and PAN gates that already exist.'],
+['F','Database changes ride the established change-control ritual: reviewed in plain English, backed up before applying, applied by the founder.'],
+['E','Proven on a real device end to end before it counts, like every other feature.']]},
+cohortsign:{lane:'Signing platform & in-app rail',t:'The founding partners sign',own:['F','E'],win:'Nov 2–20',dep:'Signing rail live (or fallback TS)',done:'Every founding partner across all four services has signed, e-stamped where required, with the complete evidence pack archived — 100% by Fri 20 Nov.',steps:[
+['F','Signing waves by service: groomers and salons, walkers, sitters, vets — scheduled alongside the supply ramp so vetting and signing finish together.'],
+['E','Each signature&rsquo;s evidence pack verified on arrival: signed PDF, audit certificate, certificate chain, stamp record, template version.'],
+['F','Weekly count at the Friday review: signed / pending / blocked. A partner without a signed agreement does not appear in the app on launch day.']]},
+vetreg:{lane:'Partner identity checks',t:'Veterinary registration check',own:['F','L'],win:'Sep 21 – Oct 2',dep:'Vet agreement drafted',done:'Every vet&rsquo;s state veterinary council registration is verified and stamped on their application before approval — independent of everything else on this page.',steps:[
+['F','Registration number collected at application; verified against the state council; verification stamped with who checked and when.'],
+['L','The vet agreement warrants current registration and requires notice if it lapses — wording arrives with the drafting order.']]},
+panapi:{lane:'Partner identity checks',t:'PAN verification goes API',own:['E','F'],win:'Oct 5–16',dep:'Platform locked (same account)',done:'PAN verification runs through the platform&rsquo;s API inside onboarding; the manual admin check remains as fallback.',steps:[
+['E','Wire the platform&rsquo;s PAN check into the existing pre-payout gate — the gate itself (no payout without a verified PAN) has existed for months; this replaces the manual step with an API call.'],
+['F','The manual admin path stays available — an API outage must never block a legitimate payout.']]},
+aadhaarp:{lane:'Partner identity checks',t:'Aadhaar verification — partners only, hosted, minimal',own:['E','F'],win:'Oct 19–30',dep:'Platform locked · PAN wired',done:'Partner onboarding includes a hosted Aadhaar verification step; Bellyrubs stores only the yes/no result. Fallback TA fires 1 Nov if unproven.',steps:[
+['E','The platform&rsquo;s hosted offline-verification flow opens inside onboarding; the partner completes it with the platform directly.'],
+['E','Bellyrubs never receives or stores an Aadhaar number, OTP, or biometric — only the lawful verification result lands on the application, beside the safety exam and bank checks.'],
+['F','Customers are permanently out of scope: no customer will ever be asked for Aadhaar anything to book a service.']]},
+gig:{lane:'Registrations & filings',t:'Aggregator / gig-worker registration — a live mandate',own:['F','X','E'],win:'register now · integration before pilot',dep:'Tracked in full on the launch plan — shown here for completeness',done:'Registered as an aggregator, with real-time gig-worker registration and exit reporting live before any walker takes a paid booking.',steps:[
+['F','This clock is owned on the main launch plan (Legal · Tax · Govt lane) — same item, same dates; it appears here because it is legal ops.'],
+['F','The national gig-worker registration deadline passed in mid-2026 — this is a statutory requirement in force, not a research item.'],
+['E','The onboarding integration (register on approval, report on exit) is scheduled live before pilot walkers start earning.']]},
+filings:{lane:'Registrations & filings',t:'Company and state filings — per the counsel flags',own:['F','L'],win:'Sep 7 – Oct 16',dep:'Counsel confirms the applicable list',done:'The commencement-of-business filing and any Maharashtra registrations counsel confirms as applicable are filed, with acknowledgments archived.',steps:[
+['F','Counsel&rsquo;s brief already flags the candidates — the commencement-of-business filing and state-level registrations for operating in Maharashtra. This step files whatever the written answer confirms.'],
+['F','Acknowledgments and certificates archived beside the agreements — one folder holds the company&rsquo;s entire compliance evidence.'],
+['CA','Tax-side registrations (the marketplace tax-collection number and monthly filing rhythm) run on the CA&rsquo;s lane of the launch plan — same Friday reviews.']]},
+tdraft:{lane:'Pre-agreed fallback',t:'TD — drafts late or unusable on Tue 15 Sep',own:['F','L'],win:'checked 15 Sep',dep:'',done:'Agreed in advance so a slow drafting service cannot stall the lane.',steps:[
+['F','If the online service&rsquo;s drafts are late or miss the brief on 15 Sep, that one lane escalates to the retained counsel for drafting — the relationship dependency, used only as the failure path.'],
+['F','Everything else on this page continues unchanged; the signing platform, identity checks, and filings do not wait on drafts.']]},
+taadhaar:{lane:'Pre-agreed fallback',t:'TA — Aadhaar rail not proven by Sun 1 Nov',own:['F','E'],win:'checked 1 Nov',dep:'',done:'Agreed in advance so an identity-verification integration can never move the launch date.',steps:[
+['F','If the partner Aadhaar step is not device-proven by 1 Nov, launch gates on what already exists and works: PAN verification plus the manual identity check.'],
+['E','Aadhaar verification joins after launch as an upgrade, not a blocker. Customers remain permanently out of Aadhaar scope either way.']]},
+tsign:{lane:'Pre-agreed fallback',t:'TS — in-app signing not proven by Sun 15 Nov',own:['F','E'],win:'checked 15 Nov',dep:'',done:'Agreed in advance so the signing user interface can never block the founding partners from being signed.',steps:[
+['F','If the in-app rail is not device-proven by 15 Nov, founding partners sign through the same platform&rsquo;s hosted links outside the app — the documents are legally identical, the evidence packs identical, and zero new engineering is needed.'],
+['E','The in-app rail then completes after launch at leisure. Paper counterparts remain the last resort for a small cohort — but the hosted-link path makes that unlikely to ever be needed.']]},
+launch:{lane:'The day',t:'🚀 Launch — Wednesday 9 December 2026',own:['F'],win:'9 Dec',dep:'Every partner in the app has a signed agreement + verified identity',done:'No partner appears in the app on launch day without a signed, archived agreement and a verified identity — the legal-ops definition of ready.',steps:[
+['F','The activation gate makes this true mechanically, not aspirationally: unsigned or unverified partners simply cannot go live.'],
+['F','From launch week, legal ops becomes rhythm: new partners sign in-app as part of onboarding, and the Friday review watches the signed/pending count like it watches the books.']]}
+};
+const sheet=document.getElementById('sheet'),bd=document.getElementById('sheetBody'),
+tt=document.getElementById('sheetTitle'),kk=document.getElementById('sheetKicker'),mm=document.getElementById('sheetMeta');
+let selEl=null;
+function chip(o){return '<span class="chip '+o+'">'+NAMES[o]+'</span>';}
+function open(id,el){
+  const d=D[id]; if(!d) return;
+  kk.textContent=d.lane; tt.textContent=d.t;
+  mm.innerHTML=d.own.map(chip).join('')+' <span class="chip win">'+d.win+'</span>';
+  let h='';
+  if(d.dep) h+='<div class="dep">Depends on: '+d.dep+'</div>';
+  h+='<div class="done"><b>Done when:</b> '+d.done+'</div>';
+  h+='<h4>The steps</h4><ol class="steps">'+d.steps.map(s=>'<li>'+s[1]+' '+chip(s[0])+'</li>').join('')+'</ol>';
+  bd.innerHTML=h; bd.scrollTop=0;
+  sheet.classList.add('open'); sheet.setAttribute('aria-hidden','false');
+  if(selEl) selEl.classList.remove('sel');
+  selEl=el&&el.classList&&el.classList.contains('bar')?el:null;
+  if(selEl) selEl.classList.add('sel');
+}
+function close(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');if(selEl){selEl.classList.remove('sel');selEl=null;}}
+document.querySelectorAll('[data-id]').forEach(el=>{
+  el.addEventListener('click',e=>{e.stopPropagation();open(el.dataset.id,el);});
+  if(el.classList.contains('gate')||el.classList.contains('launch')){el.setAttribute('tabindex','0');el.setAttribute('role','button');
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(el.dataset.id,el);}});}
+});
+document.getElementById('sheetClose').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+document.addEventListener('click',e=>{if(sheet.classList.contains('open')&&!sheet.contains(e.target))close();});
+</script>
+</body></html>
