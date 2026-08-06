@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellyrubs — Model Simulator (unlisted)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23282E; --inkSoft:#565E66; --inkFaint:#7C848C; --paper:#FAF7F2; --surface:#FFF;
+    --cream:#EFEAE0; --line:#EBE4D9; --teal:#0C7268; --tealText:#0A6157;
+    --clay:#CE6F55; --clayWash:#F9EBE4; --aqua:#CFE7E1; --aquaWash:#E9F2EF; --gold:#B0862E; --goldWash:#F5EDD8;
+    --chartTeal:#0F8A7A; --chartGold:#B0862E;
+    --ui:"Plus Jakarta Sans",system-ui,sans-serif; --disp:"Fraunces",Georgia,serif; --mono:"IBM Plex Mono",monospace;
+  }
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ui)}
+  .wrap{max-width:1180px;margin:0 auto;padding:34px 22px 90px}
+  h1{font-family:var(--disp);font-weight:700;font-size:clamp(28px,4vw,40px);margin:0;letter-spacing:-.4px}
+  .kicker{font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--tealText)}
+  .sub{color:var(--inkSoft);margin:6px 0 0;font-size:15px;max-width:86ch}
+  a.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);margin:10px 6px 0 0;cursor:pointer;text-decoration:none;color:var(--tealText)}
+  .cols{display:grid;grid-template-columns:340px 1fr;gap:16px;margin-top:18px;align-items:start}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(35,40,46,.05);padding:16px 16px 18px}
+  .card h3{font-family:var(--disp);font-size:17px;margin:0 0 4px}
+  .card .note{font-size:11.5px;color:var(--inkFaint);margin:0 0 12px}
+  .lever{margin:0 0 14px}
+  .lever .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+  .lever label{font-size:12.5px;font-weight:800}
+  .lever .val{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--tealText);white-space:nowrap}
+  .lever .cfg{font-family:var(--mono);font-size:10px;color:var(--inkFaint);display:block;margin-top:1px}
+  input[type=range]{width:100%;accent-color:var(--teal);height:22px;margin:4px 0 0}
+  .toggle{display:flex;gap:6px;margin-top:6px}
+  .toggle button{flex:1;font-family:var(--ui);font-size:11px;font-weight:800;padding:7px 6px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--inkSoft);cursor:pointer;min-height:34px}
+  .toggle button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .locked{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+  .lchip{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--cream);border:1px solid var(--line);color:var(--inkSoft)}
+  .locked-note{font-size:10.5px;color:var(--inkFaint);margin-top:6px}
+  .reset{margin-top:10px;width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:800;font-size:12px;color:var(--tealText);cursor:pointer;min-height:36px}
+  .reset:hover{background:var(--cream)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .kpi .k{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--inkFaint)}
+  .kpi .v{font-family:var(--mono);font-size:22px;font-weight:600;margin-top:3px}
+  .kpi .d{font-size:10.5px;color:var(--inkFaint);margin-top:2px}
+  .kpi .d.up{color:var(--tealText);font-weight:700}.kpi .d.dn{color:#9c4a30;font-weight:700}
+  .chart{margin-top:14px;position:relative}
+  .chart h4{font-size:12px;font-weight:800;margin:0 0 2px}
+  .chart .cnote{font-size:10.5px;color:var(--inkFaint);margin:0 0 6px}
+  .legend{display:flex;gap:14px;font-size:11px;color:var(--inkSoft);margin:4px 0 0;align-items:center}
+  .sw{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:5px;vertical-align:middle}
+  svg{width:100%;height:auto;display:block}
+  .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-family:var(--mono);font-size:10.5px;padding:6px 8px;border-radius:8px;opacity:0;transform:translate(-50%,-110%);white-space:pre;z-index:5;line-height:1.5}
+  .coverage{margin-top:14px}
+  .covbar{position:relative;height:26px;background:var(--cream);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .covfill{position:absolute;top:0;bottom:0;left:0;background:var(--chartTeal);border-radius:999px 0 0 999px}
+  .covmark{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--inkFaint)}
+  .covlbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--inkFaint);margin-top:4px;font-family:var(--mono)}
+  .worked{margin-top:14px}
+  .worked table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .worked td{padding:5px 4px;border-top:1px solid var(--line)}
+  .worked tr:first-child td{border-top:0}
+  .worked td:last-child{text-align:right;font-family:var(--mono);font-weight:600}
+  .worked .hd td{font-weight:800;color:var(--inkFaint);font-size:10.5px;text-transform:uppercase;letter-spacing:1px}
+  details{margin-top:14px;font-size:12px}
+  summary{cursor:pointer;font-weight:800;color:var(--tealText)}
+  details table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:11px;margin-top:8px}
+  details th,details td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line)}
+  details th{color:var(--inkFaint);font-weight:600}
+  .foot{margin-top:26px;font-size:11.5px;color:var(--inkFaint);border-top:1px solid var(--line);padding-top:14px;line-height:1.6}
+</style>
+</head>
+<body><div class="wrap">
+  <div class="kicker">Bellyrubs · investor model · unlisted — shared by link only</div>
+  <h1>The levers, live</h1>
+  <p class="sub">Every slider below is named after the <b>same configuration value the platform actually runs on</b> — change the platform fee here and you are moving the identical named lever the production database holds. This page is a <b>model</b> of those constants, not a control panel: changing production is a governed change with its own controls. Base case = the corrected financial model behind deck v8 (18-month Mumbai plan, zero payroll until the founder goes full-time at M12).</p>
+  <a class="pill" href="index.html">← Launch plan</a>
+  <a class="pill" href="legal.html">Legal ops →</a>
+
+  <div class="cols">
+    <div class="card" id="levers">
+      <h3>Levers</h3>
+      <p class="note">Defaults reproduce the current ruled model. Drag anything.</p>
+
+      <div class="lever"><div class="row"><label>Platform fee (per booking)</label><span class="val" id="v_fee"></span></div>
+        <span class="cfg">payout_config.platform_fee · GST-inclusive: net = fee ÷ 1.18</span>
+        <input type="range" id="fee" min="0" max="199" step="1" value="49"></div>
+
+      <div class="lever"><div class="row"><label>Founding commission</label><span class="val" id="v_founding"></span></div>
+        <span class="cfg">payout_config.commission_base_rate · grandfathered per partner at signing</span>
+        <input type="range" id="founding" min="5" max="20" step="0.5" value="10"></div>
+
+      <div class="lever"><div class="row"><label>Later-cohort commission</label><span class="val" id="v_later"></span></div>
+        <span class="cfg">per-provider override (cohort ladder) · ruled band 12–15%</span>
+        <input type="range" id="later" min="10" max="18" step="0.5" value="14"></div>
+
+      <div class="lever"><div class="row"><label>Later-cohort share of business by M18</label><span class="val" id="v_share"></span></div>
+        <span class="cfg">how much volume newer partners carry by month 18</span>
+        <input type="range" id="share" min="0" max="100" step="5" value="75"></div>
+
+      <div class="lever"><div class="row"><label>Travel charges &amp; commission basis</label></div>
+        <span class="cfg">current ruling: travel joins the commissionable amount</span>
+        <div class="toggle" id="basis">
+          <button data-v="1" class="on">Travel in gross</button>
+          <button data-v="0">Travel to partner, uncommissioned</button>
+        </div></div>
+
+      <div class="lever"><div class="row"><label>Avg travel charge (at-home bookings)</label><span class="val" id="v_travel"></span></div>
+        <span class="cfg">base model books ₹0 travel take — conservative</span>
+        <input type="range" id="travel" min="0" max="300" step="10" value="0"></div>
+
+      <div class="lever"><div class="row"><label>At-home share of bookings</label><span class="val" id="v_athome"></span></div>
+        <input type="range" id="athome" min="0" max="60" step="5" value="25"></div>
+
+      <div class="lever"><div class="row"><label>Demand vs plan</label><span class="val" id="v_demand"></span></div>
+        <span class="cfg">scales the whole booking ramp (M18 plan: 9,000/month)</span>
+        <input type="range" id="demand" min="50" max="150" step="5" value="100"></div>
+
+      <div class="lever"><div class="row"><label>Average order value</label></div>
+        <span class="cfg">mix ramp ₹590→₹750 as grooming/vet/boarding grow share</span>
+        <div class="toggle" id="aovmode">
+          <button data-v="ramp" class="on">Mix ramp 590→750</button>
+          <button data-v="flat">Conservative flat ₹590</button>
+        </div></div>
+
+      <div class="lever"><div class="row"><label>Founder salary from M12</label><span class="val" id="v_salary"></span></div>
+        <span class="cfg">ruled: ₹1.5L/month, months 12–18</span>
+        <input type="range" id="salary" min="0" max="3" step="0.25" value="1.5"></div>
+
+      <div class="locked">
+        <span class="lchip">GST 18% · vet exempt 🔒</span>
+        <span class="lchip">TDS 0.1% gross 🔒</span>
+        <span class="lchip">TCS 0.5% net 🔒</span>
+        <span class="lchip">rounding &amp; invoice serials 🔒</span>
+      </div>
+      <div class="locked-note">Locked items are governed positions (CA-settled) and engine invariants — flexible in code, but changing them is a compliance event, never a slider. Fee &amp; commission changes apply to <b>new bookings only</b>: every booking snapshots its rates at creation.</div>
+      <button class="reset" id="reset">Reset to the ruled model</button>
+    </div>
+
+    <div>
+      <div class="kpis" id="kpis"></div>
+
+      <div class="card coverage">
+        <h3>Funding coverage</h3>
+        <p class="note">Peak cumulative cash need vs the planned capacity and the ask.</p>
+        <div class="covbar"><div class="covfill" id="covfill"></div>
+          <div class="covmark" style="left:71.4%" title="₹1.25 Cr operating capacity"></div>
+        </div>
+        <div class="covlbl"><span id="covneed"></span><span>₹1.25 Cr capacity ┊ ₹1.75 Cr ask →</span></div>
+      </div>
+
+      <div class="card chart">
+        <h4>Monthly revenue vs gross burn (₹ lakh / month)</h4>
+        <p class="cnote">Where the lines cross is the month Mumbai turns cash-positive.</p>
+        <div id="c1wrap" style="position:relative"><svg id="c1" viewBox="0 0 720 240" role="img" aria-label="Monthly revenue versus gross burn"></svg><div class="tip" id="tip1"></div></div>
+        <div class="legend"><span><span class="sw" style="background:var(--chartTeal)"></span>Revenue (net of GST)</span><span><span class="sw" style="background:var(--chartGold)"></span>Gross burn</span></div>
+      </div>
+
+      <div class="card chart">
+        <h4>Cumulative net cash (₹ lakh)</h4>
+        <p class="cnote">The trough is the peak funding need; the marker names it.</p>
+        <div id="c2wrap" style="position:relative"><svg id="c2" viewBox="0 0 720 240" role="img" aria-label="Cumulative net cash curve"></svg><div class="tip" id="tip2"></div></div>
+      </div>
+
+      <div class="card worked">
+        <h3>One booking, end to end — ₹599 grooming, founding-cohort salon</h3>
+        <p class="note">Recomputed live from the levers. GST is remitted, never revenue; withholdings are deposited against the provider's PAN.</p>
+        <table id="worked"></table>
+      </div>
+
+      <details><summary>View the 18-month table</summary><div style="overflow-x:auto"><table id="tbl"></table></div></details>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>Basis &amp; honesty notes.</b> Base case = business model v2.0 corrected by the founder rulings of 31 Jul 2026 (operating burn ₹110.1L incl. the founder-salary line; ask ₹1.75 Cr = ₹1.25 Cr operating capacity + ₹0.50 Cr acceleration). Cumulative figures here integrate the monthly series directly; the deck's 3-month chord reading of the same curve shows ₹71.5L revenue and a ₹41.5L peak — the conservative reading, quoted on the affected tiles. The ₹15L contingency sits inside capacity, outside the monthly series. Future revenue lines (subscriptions, products, ads, B2B) are deliberately not modeled. This page is unlisted and carries no analytics.
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function lerp(pts,x){for(let i=1;i<pts.length;i++){if(x<=pts[i][0]){const a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}}return pts[pts.length-1][1];}
+const AOV=[[0,590],[3,590],[6,620],[9,650],[12,700],[15,725],[18,750]];
+const BOOKL=[[6,1200],[9,2400],[12,4000],[15,6300],[18,9000]];
+const book=m=>m<=6?1200*Math.pow(Math.max(m,0)/6,2):lerp(BOOKL,m);
+const DEF={fee:49,founding:10,later:14,share:75,basis:1,travel:0,athome:25,demand:100,aov:'ramp',salary:1.5};
+let S={...DEF};
+
+function model(p){
+  let cumRev=0,cum=0,peak=0,peakM=1,posM=null;const rows=[];
+  for(let m=1;m<=18;m++){
+    const bk=book(m)*p.demand/100, aov=p.aov==='flat'?590:lerp(AOV,m);
+    const sh=Math.max(0,Math.min(1,(m-6)/12))*(p.share/100);
+    const rate=(p.founding+(p.later-p.founding)*sh)/100;
+    const take=p.fee/1.18+rate*aov+(p.basis?rate*p.travel*(p.athome/100):0);
+    const rev=bk*take/1e5;
+    let burn=(m<=6?3.1:m<=12?5.6:7.9)+(m>=12?p.salary:0);
+    cumRev+=rev; cum+=rev-burn;
+    if(cum<peak){peak=cum;peakM=m;}
+    if(posM===null&&rev>=burn)posM=m;
+    rows.push({m,bk,rev,burn,cum});
+  }
+  const last=rows[17], burn18=rows.reduce((s,r)=>s+r.burn,0);
+  const take18=(last.rev*1e5)/(last.bk*(p.aov==='flat'?590:750))*100;
+  return {rows,cumRev,peak:-peak,peakM,posM,m18:last.rev,arr:last.rev*12/100,net18:-last.cum,burn18,take18};
+}
+const BASE=model(DEF);
+
+const fmtL=x=>'₹'+x.toFixed(1)+'L';
+function kpi(k,v,d,cls){return '<div class="kpi"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(d?'<div class="d '+(cls||'')+'">'+d+'</div>':'')+'</div>';}
+function delta(cur,base,goodDown){
+  if(Math.abs(cur-base)<0.05)return['',''];
+  const up=cur>base, good=goodDown?!up:up;
+  return[(up?'+':'−')+Math.abs(cur-base).toFixed(1)+'L vs base',good?'up':'dn'];
+}
+
+function grid(svg,W,H,P,ymin,ymax,months){
+  let h='';
+  const ticks=5;
+  for(let i=0;i<=ticks;i++){
+    const yv=ymin+(ymax-ymin)*i/ticks, y=H-P.b-(yv-ymin)/(ymax-ymin)*(H-P.t-P.b);
+    h+='<line x1="'+P.l+'" y1="'+y+'" x2="'+(W-P.r)+'" y2="'+y+'" stroke="#EBE4D9" stroke-width="1"/>';
+    h+='<text x="'+(P.l-6)+'" y="'+(y+3)+'" text-anchor="end" font-family="IBM Plex Mono" font-size="9.5" fill="#7C848C">'+Math.round(yv)+'</text>';
+  }
+  for(const m of [3,6,9,12,15,18]){
+    const x=P.l+(m-1)/(months-1)*(W-P.l-P.r);
+    h+='<text x="'+x+'" y="'+(H-P.b+14)+'" text-anchor="middle" font-family="IBM Plex Mono" font-size="9.5" fill="#7C848C">M'+m+'</text>';
+  }
+  return h;
+}
+const X=(m,W,P)=>P.l+(m-1)/17*(W-P.l-P.r);
+const Y=(v,H,P,ymin,ymax)=>H-P.b-(v-ymin)/(ymax-ymin)*(H-P.t-P.b);
+
+function chart1(r){
+  const W=720,H=240,P={l:38,r:74,t:14,b:26};
+  const ymax=Math.max(...r.rows.map(x=>Math.max(x.rev,x.burn)))*1.15,ymin=0;
+  let h=grid($('c1'),W,H,P,ymin,ymax,18);
+  const path=k=>r.rows.map((x,i)=>(i?'L':'M')+X(x.m,W,P).toFixed(1)+' '+Y(x[k],H,P,ymin,ymax).toFixed(1)).join('');
+  h+='<path d="'+path('burn')+'" fill="none" stroke="#B0862E" stroke-width="2" stroke-linejoin="round"/>';
+  h+='<path d="'+path('rev')+'" fill="none" stroke="#0F8A7A" stroke-width="2" stroke-linejoin="round"/>';
+  const le=r.rows[17];
+  h+='<text x="'+(W-P.r+6)+'" y="'+(Y(le.rev,H,P,ymin,ymax)+3)+'" font-size="10" font-weight="700" font-family="Plus Jakarta Sans" fill="#23282E">Revenue</text>';
+  h+='<text x="'+(W-P.r+6)+'" y="'+(Y(le.burn,H,P,ymin,ymax)+3)+'" font-size="10" font-weight="700" font-family="Plus Jakarta Sans" fill="#23282E">Burn</text>';
+  if(r.posM){const x=X(r.posM,W,P);
+    h+='<line x1="'+x+'" y1="'+P.t+'" x2="'+x+'" y2="'+(H-P.b)+'" stroke="#0F8A7A" stroke-width="1" stroke-dasharray="3 3"/>';
+    h+='<text x="'+x+'" y="'+(P.t-2)+'" text-anchor="middle" font-size="9.5" font-weight="800" font-family="Plus Jakarta Sans" fill="#0A6157">cash-positive M'+r.posM+'</text>';}
+  $('c1').innerHTML=h;
+  hover('c1','tip1',r,(x)=>'M'+x.m+'\nrev  '+x.rev.toFixed(2)+'L\nburn '+x.burn.toFixed(2)+'L',W,P);
+}
+function chart2(r){
+  const W=720,H=240,P={l:38,r:74,t:16,b:26};
+  const vals=r.rows.map(x=>x.cum);
+  const ymin=Math.min(...vals,0)*1.18,ymax=Math.max(...vals,4)*1.18;
+  let h=grid($('c2'),W,H,P,ymin,ymax,18);
+  const y0=Y(0,H,P,ymin,ymax);
+  h+='<line x1="'+P.l+'" y1="'+y0+'" x2="'+(W-P.r)+'" y2="'+y0+'" stroke="#7C848C" stroke-width="1.2"/>';
+  let area='M'+X(1,W,P)+' '+y0;
+  r.rows.forEach(x=>{area+='L'+X(x.m,W,P).toFixed(1)+' '+Y(x.cum,H,P,ymin,ymax).toFixed(1);});
+  area+='L'+X(18,W,P)+' '+y0+'Z';
+  h+='<path d="'+area+'" fill="#F9EBE4" opacity="0.9"/>';
+  const line=r.rows.map((x,i)=>(i?'L':'M')+X(x.m,W,P).toFixed(1)+' '+Y(x.cum,H,P,ymin,ymax).toFixed(1)).join('');
+  h+='<path d="'+line+'" fill="none" stroke="#23282E" stroke-width="2" stroke-linejoin="round"/>';
+  const px=X(r.peakM,W,P),py=Y(-r.peak,H,P,ymin,ymax);
+  h+='<circle cx="'+px+'" cy="'+py+'" r="4.5" fill="#CE6F55" stroke="#FFF" stroke-width="2"/>';
+  h+='<text x="'+px+'" y="'+(py+16)+'" text-anchor="middle" font-size="10" font-weight="800" font-family="Plus Jakarta Sans" fill="#9c4a30">peak '+fmtL(r.peak)+' · M'+r.peakM+'</text>';
+  $('c2').innerHTML=h;
+  hover('c2','tip2',r,(x)=>'M'+x.m+'\ncash '+(x.cum>=0?'+':'')+x.cum.toFixed(1)+'L',W,P);
+}
+function hover(cid,tid,r,fmt,W,P){
+  const svg=$(cid),tip=$(tid),wrap=svg.parentNode;
+  svg.onmousemove=e=>{
+    const rect=svg.getBoundingClientRect();
+    const fx=(e.clientX-rect.left)/rect.width*W;
+    let m=Math.round(1+(fx-P.l)/(W-P.l-P.r)*17); m=Math.max(1,Math.min(18,m));
+    const x=r.rows[m-1];
+    tip.textContent=fmt(x);
+    tip.style.left=(X(m,W,P)/W*100)+'%'; tip.style.top='18px'; tip.style.opacity=1;
+  };
+  svg.onmouseleave=()=>{tip.style.opacity=0;};
+}
+
+function worked(p){
+  const svc=599;
+  const base=Math.round(svc*p.founding)/100, gstc=Math.round(base*18)/100, com=base+gstc;
+  const tds=+(svc*0.001).toFixed(2), netTax=svc/1.18, tcs=+(netTax*0.005).toFixed(2);
+  const keeps=svc-com-tds-tcs, feeNet=p.fee/1.18, earns=feeNet+base;
+  const row=(a,b,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td>'+a+'</td><td>'+b+'</td></tr>';
+  $('worked').innerHTML=
+    row('Customer pays (service ₹599 + platform fee ₹'+p.fee+')','₹'+(svc+ +p.fee).toFixed(2))+
+    row('Provider keeps (after commission '+p.founding+'% + GST on it, TDS, TCS)','₹'+keeps.toFixed(2))+
+    row('Bellyrubs earns, net of GST (fee ₹'+feeNet.toFixed(2)+' + commission ₹'+base.toFixed(2)+')','₹'+earns.toFixed(2))+
+    row('Government lines (GST remitted + TDS/TCS deposited)','₹'+(gstc+ +(p.fee-feeNet).toFixed(2)+tds+tcs).toFixed(2))+
+    row('Effective take on this booking',''+((earns/(svc))*100).toFixed(1)+'%');
+}
+
+function table(r){
+  let h='<tr><th>M</th><th>bookings</th><th>rev ₹L</th><th>burn ₹L</th><th>cum cash ₹L</th></tr>';
+  r.rows.forEach(x=>{h+='<tr><td>'+x.m+'</td><td>'+Math.round(x.bk)+'</td><td>'+x.rev.toFixed(2)+'</td><td>'+x.burn.toFixed(2)+'</td><td>'+x.cum.toFixed(1)+'</td></tr>';});
+  $('tbl').innerHTML=h;
+}
+
+function render(){
+  $('v_fee').textContent='₹'+S.fee; $('v_founding').textContent=S.founding+'% + GST';
+  $('v_later').textContent=S.later+'% + GST'; $('v_share').textContent=S.share+'%';
+  $('v_travel').textContent='₹'+S.travel; $('v_athome').textContent=S.athome+'%';
+  $('v_demand').textContent=S.demand+'%'; $('v_salary').textContent='₹'+(+S.salary).toFixed(2)+'L/mo';
+  const r=model(S);
+  const[d1,c1]=delta(r.cumRev,BASE.cumRev,false), [d2,c2]=delta(r.peak,BASE.peak,true);
+  $('kpis').innerHTML=
+    kpi('18-mo revenue',fmtL(r.cumRev),(d1||'deck chord basis: ₹71.5L'),c1)+
+    kpi('Peak cash need',fmtL(r.peak)+' · M'+r.peakM,(d2||'deck chord basis: ₹41.5L'),c2)+
+    kpi('Cash-positive',r.posM?'M'+r.posM:'not in 18 mo',r.posM?'monthly revenue ≥ burn':'raise levers or demand')+
+    kpi('M18 run-rate','₹'+r.arr.toFixed(2)+' Cr ARR','revenue ₹'+r.m18.toFixed(2)+'L in M18')+
+    kpi('Effective take · M18',r.take18.toFixed(1)+'%','benchmark ceiling 19.5%')+
+    kpi('18-mo gross burn',fmtL(r.burn18),'incl. founder salary from M12');
+  const covPct=Math.min(100,r.peak/175*100);
+  $('covfill').style.width=covPct+'%';
+  $('covfill').style.background=r.peak>125?'#CE6F55':'#0F8A7A';
+  $('covneed').textContent='peak need '+fmtL(r.peak)+(r.peak>125?' — EXCEEDS operating capacity':' — inside the ₹1.25 Cr envelope');
+  chart1(r);chart2(r);worked(S);table(r);
+}
+
+['fee','founding','later','share','travel','athome','demand','salary'].forEach(id=>{
+  $(id).addEventListener('input',()=>{S[id]=+$(id).value;render();});
+});
+[['basis','basis',v=>+v],['aovmode','aov',v=>v]].forEach(([gid,key,cast])=>{
+  $(gid).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    $(gid).querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');S[key]=cast(b.dataset.v);render();
+  }));
+});
+$('reset').addEventListener('click',()=>{
+  S={...DEF};
+  ['fee','founding','later','share','travel','athome','demand','salary'].forEach(id=>{$(id).value=DEF[id];});
+  document.querySelectorAll('#basis button').forEach(b=>b.classList.toggle('on',+b.dataset.v===DEF.basis));
+  document.querySelectorAll('#aovmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===DEF.aov));
+  render();
+});
+render();
+</script>
+</body></html>
