@@ -78,7 +78,7 @@
 <body><div class="wrap">
   <div class="kicker">Bellyrubs · launch plan · updated at the Friday review · status as of 9 Oct 2026</div>
   <h1>Launch: Wednesday 9 December 2026</h1>
-  <p class="sub">Scope re-cut 30 Sep: <b>bodycam dog walking and home boarding/sitting at launch</b>, grooming and vet consults follow in their own releases · Android + iOS together. The product is built to that scope and the release candidate was pushed on 8 Oct; the founder's device testing is the next event. Three things have not started and now set the pace: the legal texts, live payments, and the production environment. <b>The 9 December date is confirmed or moved at checkpoint C3 on 23 Oct.</b></p>
+  <p class="sub">Scope re-cut 30 Sep: <b>bodycam dog walking and home boarding/sitting at launch</b>, grooming and vet consults follow in their own releases · Android + iOS together. The product is built to that scope and the release candidate was pushed on 8 Oct; the founder's device testing is the next event. Live payment access is approved. Two things have not started and now set the pace: the legal texts and the production environment. <b>The 9 December date is confirmed or moved at checkpoint C3 on 23 Oct.</b></p>
   <span class="pill warn" data-id="tdate">⚠ Fallback 1 — the date: confirm 9 Dec or move to January at C3 (23 Oct)</span>
   <span class="pill warn" data-id="tios">⚠ Fallback 2 — iOS needs Apple approval by 4 Dec</span>
   <a class="pill" style="text-decoration:none;color:var(--tealText)" href="legal.html">Legal ops — the agreement &amp; signing plan →</a>
@@ -110,7 +110,7 @@
     <div class="lane"><div class="name">Legal · Tax · Govt<small>the clocks that now set the pace</small></div>
       <div class="cells">
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        <button class="bar gold" data-id="regs" style="left:1.2%;width:41.6%">✓ company registrations: D-U-N-S · SMS sender · bank</button>
+        <button class="bar gold" data-id="regs" style="left:1.2%;width:41.6%">✓ registrations: D-U-N-S · SMS sender · bank · live payments</button>
         <button class="bar outline" data-id="legaltexts" style="left:47.7%;width:14.9%">legal texts (due ~18 Oct)</button>
         <button class="bar gold" data-id="legalfinal" style="left:63.3%;width:9.8%">policies live</button>
         <button class="bar outline" data-id="labour" style="left:73.9%;width:14.9%">gig-worker registration</button>
@@ -216,8 +216,8 @@ prodenv:{lane:'Critical path',t:'Production environment + disaster-recovery dril
 ['E','Run the automated verification against production; every difference explained and approved.'],
 ['F','Invoice numbering confirmed starting at 1 — the GST series must be gapless from the first real customer.'],
 ['F','Point-in-time recovery on; backup-and-restore drill passed; secrets rotated; monitoring from outside the home network.']]},
-rzplive:{lane:'Critical path',t:'Payments go live + the first real transaction',own:['F','E'],win:'Nov 16–20',dep:'Public policy pages live (the gateway requires them) · production environment',done:'Live payment keys installed by the founder; one real small booking paid, invoiced (serial 00001), completed, then refunded — books at zero discrepancy. A standing refund float funded, because the gateway deducts its fee from the refundable balance.',steps:[
-['F','Complete the gateway’s live verification; install live keys and a fresh webhook secret directly into production hosting.'],
+rzplive:{lane:'Critical path',t:'Payments go live + the first real transaction',own:['F','E'],win:'Nov 16–20',dep:'Production environment (the live-mode verification itself is already approved)',done:'Live payment keys installed by the founder; one real small booking paid, invoiced (serial 00001), completed, then refunded — books at zero discrepancy. A standing refund float funded, because the gateway deducts its fee from the refundable balance.',steps:[
+['F','Generate the live keys and a fresh webhook secret and install them directly into production hosting — never into the code or a chat.'],
 ['E','Re-test the payment confirmation webhook against the live gateway.'],
 ['F','The first real transaction, then its refund, then the ledger check.'],
 ['F','Fund the refund float; set a weekly balance read.']]},
@@ -231,10 +231,11 @@ freeze:{lane:'Critical path',t:'Code freeze → readiness review → launch',own
 ['F','Full device pass on the frozen build — the launch build is the tested build.'],
 ['F','Go/no-go Fri 4 Dec. If Apple has not approved iOS, Fallback 2: Android launches alone.'],
 ['F','If a slip is ever needed: 11 Dec first, week-3 December at the outside, else 6 Jan — decided at a checkpoint, never drifted into.']]},
-regs:{lane:'Legal · Tax · Govt',t:'Company registrations that are done',own:['F','X'],win:'Jul – Oct',dep:'—',done:'✅ DONE. Company incorporated (June) with GST registration; bank account open; the D-U-N-S business number issued; the SMS sender registration for login codes approved end to end (telecom registry plus the messaging provider), so phone-number login works on real SIMs.',steps:[
+regs:{lane:'Legal · Tax · Govt',t:'Company registrations that are done',own:['F','X'],win:'Jul – Oct',dep:'—',done:'✅ DONE. Company incorporated (June) with GST registration; bank account open; the D-U-N-S business number issued; the SMS sender registration for login codes approved end to end (telecom registry plus the messaging provider), so phone-number login works on real SIMs; the payment gateway’s live-mode verification approved (9 Oct).',steps:[
 ['F','Incorporation, PAN, TAN, GST (West Bengal), current account.'],
 ['F','D-U-N-S number — the key to the company developer accounts on both app stores.'],
 ['F','Telecom registry: entity, sender name, the approved login-code message; messaging provider wired to it.'],
+['F','Payment gateway live verification complete — live keys are installed only into production hosting, by the founder, once that environment exists.'],
 ['F','Still to confirm on this page: the commencement-of-business filing (due ~1 Dec), MSME and startup recognition, insurance.']]},
 legaltexts:{lane:'Legal · Tax · Govt',t:'Legal texts from counsel — the longest pole',own:['L','F'],win:'due ~18 Oct',dep:'Counsel engaged',done:'Terms, privacy notice, refund and cancellation policy, consent texts, and the partner agreement delivered in near-final form. Every placeholder in the app is already inventoried, so the swap is a one-pass engineering job once the words arrive. Not started on record as of 9 Oct; the founder expects the texts in about two weeks.',steps:[
 ['F','Brief counsel on the simplified cancellation policy and the two launch services; get delivery dates in writing.'],
@@ -298,7 +299,7 @@ later:{lane:'Product',t:'After launch',own:['E','F'],win:'2027',dep:'Launch',don
 g1:{lane:'Checkpoint',t:'C1 — Fri 28 Aug · foundation closed, every clock running',own:['F','E'],win:'Fri 28 Aug',dep:'',done:'PARTLY MET. Engineering: met — foundation closed, the order engine under way. External clocks: the D-U-N-S and SMS registrations were running; counsel, the gateway’s live verification and the gig-worker registration were not started.',steps:[
 ['E','Database foundation merged ✓.'],
 ['F','D-U-N-S filed ✓ · SMS registration filed ✓.'],
-['F','Counsel, payment verification, gig-worker registration — not started.']]},
+['F','Counsel and gig-worker registration — not started.']]},
 g2:{lane:'Checkpoint',t:'C2 — Fri 25 Sep · production exists, recruitment is live',own:['F','E'],win:'Fri 25 Sep',dep:'',done:'NOT MET AS WRITTEN — and overtaken. The month went into the order and money engine (a bigger job than planned, now complete) and phone login; production was not created and the policies did not arrive. The plan on this page was re-cut on 9 Oct to reflect that.',steps:[
 ['E','Money engine and phone login shipped instead ✓.'],
 ['F','Production environment — moved to November.'],
